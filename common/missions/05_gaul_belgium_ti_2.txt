@@ -1,0 +1,429 @@
+﻿gaul_belgium_ti_2 = {
+    header = "mssion_gaul"
+    icon = "general_1"
+
+    repeatable = no
+	
+    chance = {
+        factor = 5
+    }
+
+    potential = {
+        NOT = { has_variable = mission_cooldown_var_bel_2 }
+        country_culture_group = belgae_group
+		is_subject = no
+        has_civil_war = no
+		any_owned_province = {
+			is_port = yes
+		}
+		num_of_cities >= 1#2
+		NOT = {
+			government = tribal_chiefdom
+		}
+		#always = no
+    }
+
+    abort = {
+		ai_mission_back_out_trigger = yes
+	}
+	
+    on_start = {
+        start_mission_ai_effect = yes
+		trigger_event = me_gaul_belgium_ti.24
+    }
+	
+    on_abort = {
+        custom_tooltip = general_mission_cooldown_tt
+        set_variable = {
+            name = mission_cooldown_var_bel_2
+            days = 7300
+        }
+    }
+	
+	on_completion = {
+        complete_mission_effect = yes
+    }
+	
+    gaul_belgium_ti_task_1 = {
+        icon = "task_political"
+		
+        allow = {
+			custom_tooltip = {
+				text = gaul_belgium_ti_task_1_tt_scandia
+				region:scandinavia_region = {
+					any_region_province = {
+						has_owner = yes
+						owner = {
+							OR = {
+								exports_to = root
+								imports_from = root
+							}
+						}
+					}
+				}
+			}
+			custom_tooltip = {
+				text = gaul_belgium_ti_task_1_tt_britain
+				region:britain_region = {
+					any_region_province = {
+						has_owner = yes
+						owner = {
+							OR = {
+								exports_to = root
+								imports_from = root
+							}
+						}
+					}
+				}
+			}
+		}
+		
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.1
+            show_as_tooltip = {
+				capital_scope = {
+					add_special_pop = {
+						text = "add_1_merchant_tt"
+						type = merchant
+						count = 1
+					}
+				}
+				add_treasury = 200
+            }
+        }
+    }
+	
+    gaul_belgium_ti_task_2 = {
+        icon = "task_political"
+		
+        highlight = {
+			scope:province = {
+				is_in_area = cantiacia_area
+			}
+        }
+		
+        allow = {
+			custom_tooltip = {
+				text = gaul_belgium_ti_task_2_req_tt
+				area:cantiacia_area = {
+					any_area_province = {
+						has_owner = yes
+						owner = {
+							alliance_with = root
+						}
+					}
+				}
+			}
+			current_ruler = {
+				has_triggered_character_modifier = foreign_affairs_focus_triggered_mod
+			}
+		}
+		
+		bypass = {
+			owns_area = cantiacia_area
+		}
+		
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.2
+            show_as_tooltip = {
+				current_ruler = {
+					add_focus_perk = {
+						text = "add_1_char_perk"
+						amount = 1
+					}
+					add_trait = silver_tongued
+				}
+            }
+        }
+    }
+	
+    gaul_belgium_ti_task_3 = {
+        icon = "task_political"
+		requires = { gaul_belgium_ti_task_2 }
+		
+        allow = {
+			current_ruler = {
+				is_married = no
+				has_triggered_character_modifier = foreign_affairs_focus_triggered_mod
+			}
+			custom_tooltip = {
+				text = gaul_belgium_ti_task_2_req_tt
+				area:cantiacia_area = {
+					any_area_province = {
+						has_owner = yes
+						owner = {
+							alliance_with = root
+						}
+					}
+				}
+			}
+		}
+		
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.3
+			custom_tooltip = gaul_belgium_ti_task_3_reward_tt #marriage for our ruler
+            show_as_tooltip = {
+				current_ruler = {
+					set_character_focus = {
+						text = "set_family_focus"
+						focus_type = "oratory"
+						focus = "family"
+					}
+				}
+            }
+        }
+    }
+	
+    gaul_belgium_ti_task_4 = {
+        icon = "task_political"
+		requires = { gaul_belgium_ti_task_2 }
+		duration = 90
+		
+		highlight = {
+			scope:province = {
+				province_id = 2013
+			}
+		}
+		
+		bypass = {
+			owns = 2013
+		}
+		
+        allow = {
+			treasury >= 100
+			current_ruler = {
+				custom_tooltip = {
+                    text = does_not_have_ambassadors_tt
+                    has_variable = ambassadors_var
+                }
+			}
+			war = no
+		}
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.4
+            show_as_tooltip = {
+
+            }
+        }
+    }
+	
+    gaul_belgium_ti_task_5 = {
+        icon = "task_political"
+		requires = { gaul_belgium_ti_task_4 }
+		
+        allow = {
+			p:2013 = {
+				has_city_status = yes
+				owner = root
+				free_building_slots = 0
+			}
+		}
+		
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.5
+            show_as_tooltip = {
+				p:2013 = {
+					add_special_pop = {
+						text = "add_1_architect_tt"
+						type = architect
+						count = 1
+					}
+					add_special_pop = {
+						text = "add_1_merchant_tt"
+						type = merchant
+						count = 1
+					}
+					ordered_pops_in_province = {
+						limit = {
+							NOT = {
+								pop_culture = root.culture
+							}
+						}
+						set_pop_culture = root.culture
+						max = 5
+					}
+				}
+            }
+        }
+    }
+	
+    gaul_belgium_ti_task_6 = {
+        icon = "task_political"
+		requires = { gaul_belgium_ti_task_2 }
+		duration = 90
+		
+		bypass = {
+			owns_area = dumnonia_area
+			owns_area = durotrigia_area
+			owns_area = cantiacia_area
+			owns_area = dobunnia_area
+			owns_area = icenia_area
+		}
+		
+        allow = {
+			current_ruler = {
+				custom_tooltip = {
+                    text = does_not_have_sound_foundations_tt
+                    has_variable = sound_foundations_var
+                }
+				wealth >= 250
+			}
+		}
+		
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.6
+            show_as_tooltip = {
+
+            }
+        }
+    }
+	
+    gaul_belgium_ti_task_7 = {
+        icon = "task_political"
+		requires = { gaul_belgium_ti_task_4 }
+		
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 2014
+					province_id = 2013
+					province_id = 2011
+					province_id = 2015
+					province_id = 2012
+					province_id = 2016
+					province_id = 2017
+				}
+			}
+		}
+		
+        allow = {
+			owns = 2013
+			owns_or_subject_owns = 2011
+			owns_or_subject_owns = 2012
+			owns_or_subject_owns = 2014
+			owns_or_subject_owns = 2015
+			owns_or_subject_owns = 2016
+			owns_or_subject_owns = 2017
+		}
+		
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.7
+            show_as_tooltip = {
+				p:2011 = {
+					set_owned_by = root
+				}
+				p:2012 = {
+					set_owned_by = root
+				}
+				p:2014 = {
+					set_owned_by = root
+				}
+				p:2015 = {
+					set_owned_by = root
+				}
+				p:2016 = {
+					set_owned_by = root
+				}
+				p:2017 = {
+					set_owned_by = root
+				}
+				p:2013 = {
+					add_province_modifier = {
+						name = colonia_underway
+						duration = -1
+					}
+				}
+            }
+        }
+    }
+	
+    gaul_belgium_ti_task_8 = {
+        icon = "task_political"
+		requires = { gaul_belgium_ti_task_4 gaul_belgium_ti_task_6 }
+		
+        allow = {
+			custom_tooltip = { #3 subjects in Britain which have been bestowed gifts by us
+				text = gaul_belgium_ti_task_8_req_tt
+				any_subject = {
+					count >= 3
+					capital_scope = {
+						is_in_region = britain_region
+					}
+					OR = {
+						has_country_modifier = loyalty_to_overlord_1
+						has_country_modifier = loyalty_to_overlord_2
+					}
+				}
+			}
+			current_ruler = {
+				has_trait = master_of_diplomacy_trait
+			}
+		}
+		
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.8
+			custom_tooltip = gaul_belgium_ti_task_8_claims_tt
+			hidden_effect = {
+				region:britain_region = {
+					every_region_province = { add_claim = ROOT }
+				}
+			}
+            show_as_tooltip = {
+				every_subject = {
+					every_owned_province = {
+						limit = {
+							is_in_region = britain_region
+						}
+						set_owned_by = root
+					}
+				}
+            }
+        }
+    }
+	
+    gaul_belgium_ti_task_9 = {
+        icon = "task_political"
+		requires = { gaul_belgium_ti_task_7 gaul_belgium_ti_task_8 }
+		
+        highlight = {
+			scope:province = {
+				is_in_region = britain_region
+        	}
+        }
+
+        allow = {
+			owns_or_subject_owns_area = dumnonia_area
+			owns_or_subject_owns_area = durotrigia_area
+			owns_or_subject_owns_area = cantiacia_area
+			owns_or_subject_owns_area = icenia_area
+			owns_or_subject_owns_area = dobunnia_area
+			owns_or_subject_owns_area = coritania_area
+			owns_or_subject_owns_area = cornovia_area
+			owns_or_subject_owns_area = brigantia_area
+			owns_or_subject_owns_area = britannia_secunda_septentrionalis_area
+			owns_or_subject_owns_area = britannia_secunda_meridionalis_area
+		}
+		
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.9
+			custom_tooltip = gaul_belgium_ti_task_9_claims_tt
+			hidden_effect = {
+				area:hibernia_orientalis_area = {
+					every_area_province = { add_claim = ROOT }
+				}
+				area:hibernia_septentrionalis_area = {
+					every_area_province = { add_claim = ROOT }
+				}
+				area:hibernia_occidentalis_area = {
+					every_area_province = { add_claim = ROOT }
+				}
+				area:hibernia_meriodonalis_area = {
+					every_area_province = { add_claim = ROOT }
+				}
+			}
+            show_as_tooltip = {
+				add_political_influence = 200
+            }
+        }
+    }
+}

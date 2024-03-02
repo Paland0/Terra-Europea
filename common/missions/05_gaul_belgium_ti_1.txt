@@ -1,0 +1,527 @@
+﻿gaul_belgium_ti_1 = {
+    header = "mssion_gaul"
+    icon = "general_1"
+
+    repeatable = no
+	
+    chance = {
+        factor = 5
+    }
+
+    potential = {
+        NOT = { has_variable = mission_cooldown_var_bel_1 }
+        country_culture_group = belgae_group
+		is_subject = no
+        has_civil_war = no
+		is_tribal = yes
+		#always = no
+    }
+
+    abort = {
+		ai_mission_back_out_trigger = yes
+	}
+	
+    on_start = {
+        start_mission_ai_effect = yes
+		trigger_event = me_gaul_belgium_ti.23
+    }
+	
+    on_abort = {
+        custom_tooltip = general_mission_cooldown_tt
+        set_variable = {
+            name = mission_cooldown_var_bel_1
+            days = 7300
+        }
+    }
+	
+	on_completion = {
+        complete_mission_effect = yes
+    }
+	
+    gaul_belgium_ti_task_10 = {
+        icon = "task_political"
+		
+		allow = {
+			any_owned_province = {
+				count >= 3
+				OR = {
+					has_building = sanctuary_building
+					has_building = sacred_enclosure_building
+					province_has_special_pop = {
+						text = "prov_has_1_priest_tt"
+						type = priest
+						count >= 1
+					}
+				}
+			}
+		}
+			
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.10
+            show_as_tooltip = {
+				add_country_modifier = {
+					name = belgian_sanctuaries_mod
+					duration = 7300
+				}
+				add_stability = 10
+            }
+        }
+    }
+	
+    gaul_belgium_ti_task_11 = {
+        icon = "task_political"
+		requires = { gaul_belgium_ti_task_17 }
+		
+		highlight = {
+			scope:province = {
+				OR = {
+					province_id = 3849
+					province_id = 3714
+					province_id = 3720 
+				}
+			}
+        }
+		
+        allow = {
+			p:3849 = {
+				fort_level >= 1
+				owner = root
+			}
+			p:3714 = {
+				fort_level >= 1
+				owner = root
+			}
+			p:3720 = {
+				fort_level >= 1
+				owner = root
+			}
+		}
+		
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.11
+            show_as_tooltip = {
+				capital_scope = {
+					add_special_pop = {
+						text = "add_1_architect_tt"
+						type = architect
+						count = 1
+					}
+				}
+				add_1_free_province_investments = yes
+            }
+        }
+    }
+	
+    gaul_belgium_ti_task_12 = {
+        icon = "task_political"
+		requires = { gaul_belgium_ti_task_22 }
+		
+		highlight = {
+			scope:province = {
+				is_in_region = germania_region
+                has_owner = yes
+                owner = {
+                    is_subject = no
+                    country_culture_group = germanic
+                }
+			}
+        }
+		
+        allow = {
+			custom_tooltip = {
+				text = gaul_belgium_ti_task_12_req_tt
+				region:germania_region = {
+					any_region_province = {
+					has_owner = yes
+						owner = {
+							alliance_with = root
+							country_culture_group = germanic
+						}
+					}
+				}
+			}
+		}
+		
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.12
+            show_as_tooltip = {
+				add_country_modifier = {
+					name = germanic_allies_belgium_mod
+					duration = 7300
+				}
+            }
+        }
+    }
+	
+    gaul_belgium_ti_task_13 = {
+        icon = "task_political"
+		requires = { gaul_belgium_ti_task_11 gaul_belgium_ti_task_21 }
+		final = yes
+		prevented_by = { gaul_belgium_ti_task_14 gaul_belgium_ti_task_15 }
+		
+        allow = {
+			centralization >= 80
+			stability >= 50
+			political_influence >= 100
+			current_ruler = {
+				has_triggered_character_modifier = martial_prowess_focus_button
+			}
+		}
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.13
+            show_as_tooltip = {
+				add_political_influence = -100
+				set_primary_culture_cleanup_effect = {
+					NEW_PRIMARY_CULTURE = gallo_belgian
+					MAKE_OLD_CULTURE_INTEGRATED = yes
+				}
+				change_government = oligarchic_republic
+            }
+			custom_tooltip = gaul_belgium_ti_task_13_conversion_tt #all Belgae nobles, citizen and freemen become Gallo_Belgian
+        }
+    }
+	
+    gaul_belgium_ti_task_14 = {
+        icon = "task_political"
+		requires = { gaul_belgium_ti_task_21 gaul_belgium_ti_task_12 gaul_belgium_ti_task_19 }
+		final = yes
+		prevented_by = { gaul_belgium_ti_task_13 gaul_belgium_ti_task_15 }
+		
+        allow = {
+			centralization <= -10
+			stability >= 50
+			political_influence >= 100
+			current_ruler = {
+				has_triggered_character_modifier = oration_focus_triggered_mod
+			}
+		}
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.14
+            show_as_tooltip = {
+				add_political_influence = -100
+				add_centralization = -40
+				set_primary_culture_cleanup_effect = {
+					NEW_PRIMARY_CULTURE = cisrhenic
+					MAKE_OLD_CULTURE_INTEGRATED = yes
+				}
+				change_government = tribal_chiefdom
+            }
+			custom_tooltip = gaul_belgium_ti_task_14_conversion_tt #all Eburonian freemen, tribesmen and slaves become Cisrhenic
+        }
+    }
+	
+    gaul_belgium_ti_task_15 = {
+        icon = "task_political"
+		requires = { gaul_belgium_ti_task_21 gaul_belgium_ti_task_20 gaul_belgium_ti_task_11 }
+		final = yes
+		prevented_by = { gaul_belgium_ti_task_14 gaul_belgium_ti_task_13 }
+		
+        allow = {
+			religious_unity >= 0.9
+			stability >= 50
+			political_influence >= 100
+			current_ruler = {
+				has_triggered_character_modifier = divinity_focus_triggered_mod
+			}
+		}
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.15
+            show_as_tooltip = {
+				add_political_influence = -100
+				change_government = stratocratic_monarchy
+				custom_tooltip = "HERITAGE_CHANGE"
+				set_country_heritage = belgic_heritage
+            }
+        }
+    }
+	
+    gaul_belgium_ti_task_16 = {
+        icon = "task_political"
+		
+        allow = {
+			num_of_cities >= 12
+			current_ruler = {
+				has_triggered_character_modifier = command_focus_triggered_mod
+			}
+		}
+		
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.16
+            custom_tooltip = gaul_belgium_ti_task_16_claims_tt
+			hidden_effect = {
+				region:belgica_region = {
+					every_region_province = { add_claim = ROOT }
+				}
+			}
+			show_as_tooltip = {
+				current_ruler = {
+					add_trait = ambitious
+				}
+			}
+        }
+    }
+	
+    gaul_belgium_ti_task_17 = {
+        icon = "task_political"
+		requires = { gaul_belgium_ti_task_16 }
+		
+		highlight = {
+			scope:province = {
+				OR = {
+					is_in_area = veliocassia_area
+					is_in_area = ganuenta_area
+					is_in_area = morinia_area
+					is_in_area = menapia_orientalis
+				}
+			}
+        }
+		
+        allow = {
+			owns_or_subject_owns_area = veliocassia_area
+			owns_or_subject_owns_area = ganuenta_area
+			owns_or_subject_owns_area = morinia_area
+			owns_or_subject_owns_area = menapia_orientalis
+		}
+		
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.17
+            show_as_tooltip = {
+				random_owned_province = {
+					limit = {
+						is_in_area = veliocassia_area
+						is_in_area = morinia_area
+					}
+					ordered_pops_in_province = {
+						limit = {
+							NOT = {
+								pop_culture = root.culture
+							}
+							NOT = {  
+								pop_type = slaves
+							}
+						}
+						order_by = pop_hapiness
+						max = 3
+						set_pop_culture = root.culture
+					}
+				}
+				random_owned_province = {
+					limit = {
+						is_in_area = ganuenta_area
+						is_in_area = menapia_orientalis
+					}
+					ordered_pops_in_province = {
+						limit = {
+							NOT = {
+								pop_culture = root.culture
+							}
+							NOT = {  
+								pop_type = slaves
+							}
+						}
+						order_by = pop_hapiness
+						max = 3
+						set_pop_culture = root.culture
+					}
+				}
+            }
+        }
+    }
+	
+    gaul_belgium_ti_task_18 = {
+        icon = "task_political"
+		requires = { gaul_belgium_ti_task_16 }
+		
+		highlight = {
+			scope:province = {
+				OR = {
+					is_in_area = nervia_area
+					is_in_area = treveria_area
+					is_in_area = remia_area
+					is_in_area = parisia_area
+					is_in_area = suaeuconia_area
+					is_in_area = bellovacia_area
+				}
+			}
+        }
+		
+        allow = {
+			owns_or_subject_owns_area = nervia_area
+			owns_or_subject_owns_area = treveria_area
+			owns_or_subject_owns_area = remia_area
+			owns_or_subject_owns_area = parisia_area
+			owns_or_subject_owns_area = suaeuconia_area
+			owns_or_subject_owns_area = bellovacia_area
+		}
+		
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.18
+            show_as_tooltip = {
+				random_owned_province = {
+					limit = {
+						is_in_area = nervia_area
+						is_in_area = treveria_area
+						is_in_area = remia_area
+					}
+					ordered_pops_in_province = {
+						limit = {
+							NOT = {
+								pop_culture = root.culture
+							}
+							NOT = {  
+								pop_type = slaves
+							}
+						}
+						order_by = pop_hapiness
+						max = 3
+						set_pop_culture = root.culture
+					}
+				}
+				random_owned_province = {
+					limit = {
+						is_in_area = parisia_area
+						is_in_area = suaeuconia_area
+						is_in_area = bellovacia_area
+					}
+					ordered_pops_in_province = {
+						limit = {
+							NOT = {
+								pop_culture = root.culture
+							}
+							NOT = {  
+								pop_type = slaves
+							}
+						}
+						order_by = pop_hapiness
+						max = 3
+						set_pop_culture = root.culture
+					}
+				}
+            }
+        }
+    }
+	
+    gaul_belgium_ti_task_19 = {
+        icon = "task_political"
+		requires = { gaul_belgium_ti_task_18 }
+		prevented_by = { gaul_belgium_ti_task_20 }
+		
+        allow = {
+			any_owned_province = {
+				count >= 5
+				OR = {
+					has_building = hill_fort
+					has_building = crafts_workshop_building
+					has_building = basic_settlement_infratructure_building
+					has_building = hunting_camps
+					has_building = logging_camps
+					has_building = enclosure_building
+					has_building = settlement_blacksmith
+				}
+			}
+		}
+		
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.19
+            show_as_tooltip = {
+				add_country_modifier = {
+					name = byre_economy_belg
+					duration = -1
+				}
+            }
+        }
+    }
+	
+	gaul_belgium_ti_task_20 = {
+        icon = "task_political"
+		requires = { gaul_belgium_ti_task_10  }
+		prevented_by = { gaul_belgium_ti_task_19 }
+		
+		highlight = {
+			scope:province = {
+				owner = root
+				is_capital = yes
+			}
+		}
+		
+        allow = {
+			capital_scope = {
+				is_holy_site = yes
+				has_building = shrine_building
+			}
+		}
+		
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.20
+            show_as_tooltip = {
+				capital_scope = {
+					add_province_modifier = {
+						name = belgian_religious_capital
+						duration = -1
+					}
+					add_special_pop = {
+						text = "add_2_priest_tt"
+						type = priest
+						count = 2
+					}
+				}
+            }
+        }
+    }
+	
+	gaul_belgium_ti_task_21 = {
+        icon = "task_political"
+		requires = { gaul_belgium_ti_task_17 gaul_belgium_ti_task_18 }
+		duration = 90
+		
+        allow = {
+			any_owned_province = {
+				has_building = council_of_elders_building
+			}
+			custom_tooltip = {
+				text = barbaricum_treveria_mission_task_3_tt #all clan chiefs have loyalty >=70
+				NOT = {
+					any_character = {
+						is_clan_chief = yes
+						loyalty <= 70
+					}
+				}
+			}
+		}
+		
+		on_start = {
+			 trigger_event = me_gaul_belgium_ti.21
+		}
+		
+        on_completion = {
+            custom_tooltip = gaul_belgium_ti_task_21_reward_tt #rewards depending on our choices
+        }
+    }
+	
+	gaul_belgium_ti_task_22 = {
+        icon = "task_political"
+		
+        allow = {
+			current_ruler = {
+				has_character_modifier = renowned_fighter
+				has_triggered_character_modifier = prowess_focus_triggered_mod
+			}
+		}
+		
+        on_completion = {
+            trigger_event = me_gaul_belgium_ti.22
+            show_as_tooltip = {
+				current_ruler = {
+					add_focus_perk = {
+						text = "add_2_char_perk"
+						amount = 2
+					}
+					add_prominence = 40
+				}
+				current_ruler.family = {
+					add_prestige = 200
+				}
+            }
+        }
+    }
+}
