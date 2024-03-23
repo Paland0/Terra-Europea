@@ -46,16 +46,18 @@
         icon = "task_battle"
 		
 		allow = {
-			current_ruler = {
+			hidden:current_ruler = {
 				has_character_modifier = renowned_fighter
 			}
 		}
 		
 		on_completion = {
-			add_political_influence = 25
-			add_military_experience = 5
 			current_ruler = {
 				add_martial = 1
+				add_focus_perk = {
+					text = "add_2_char_perk"
+					amount = 2
+				}
 			}
 		}
     }
@@ -94,15 +96,18 @@
 
         allow = {
 			treasury >= 100
-			current_ruler = {
-				zeal >= 6
+			hidden:current_ruler = {
+				has_triggered_character_modifier = divinity_focus_triggered_mod
 			}
-			any_owned_province = {
-				dominant_province_religion = druidism
-				province_has_special_pop = {
-					text = "prov_has_1_priest_tt"
-					type = priest
-					count = 1
+			custom_tooltip = {
+				text = barbaricum_gaul_wol_task_3_tt
+				any_owned_province = {
+					dominant_province_religion = druidism
+					province_has_special_pop = {
+						text = "prov_has_1_priest_tt"
+						type = priest
+						count = 1
+					}
 				}
 			}
         }
@@ -183,6 +188,9 @@
 		
 		on_start = {
 			trigger_event = flavor_gaul.9 #10,11 follow ups
+			show_as_tooltip = {
+				add_treasury = -50
+			}
 		}
 
         allow = {
@@ -205,6 +213,9 @@
 		
 		on_start = {
 			trigger_event = flavor_gaul.12 #13,14 follow ups
+			show_as_tooltip = {
+				add_treasury = -50
+			}
 		}
 
         allow = {
@@ -225,10 +236,16 @@
 		
 		on_start = {
 			trigger_event = flavor_gaul.15 #16,17, 18 follow ups
+			show_as_tooltip = {
+				add_treasury = -100
+			}
 		}
 
         allow = {
 			treasury >= 100
+			hidden:capital_scope = {
+				has_building = tavern_building
+			}
         }
 
         on_completion = {
@@ -246,11 +263,15 @@
 			treasury >= 100
 			current_ruler = {
 				martial >= 8
+				has_triggered_character_modifier = prowess_focus_triggered_mod
 			}
         }
 		
 		on_start = {
 			trigger_event = flavor_gaul.19 #20, 21 follow ups
+			show_as_tooltip = {
+				add_treasury = -100
+			}
 		}
 
         on_completion = {
@@ -265,7 +286,12 @@
 		final = yes
 
 		allow = {
-
+			current_ruler = {
+				custom_tooltip = {
+                    text = does_not_have_hospitality_tt
+                    has_variable = hospitality_var
+                }
+			}
         }
 
         on_completion = {
@@ -327,6 +353,10 @@
         allow = {
 			treasury >= 50
         }
+		
+		on_start = {
+			add_treasury = -50
+		}
 
         on_completion = {
 			custom_tooltip = barbaricum_wol_event_12
@@ -347,11 +377,25 @@
 			treasury > 200
 			owns = 2265
 			hidden:p:2265 = { is_holy_site = yes }
+			hidden:p:2265 = {
+				province_has_special_pop = {
+					text = "prov_has_1_artist_tt"
+					type = artist
+					count = 1
+				}
+			}
         }
 
         on_completion = {
 			custom_tooltip = barbaricum_wol_event_13
 			trigger_event = flavor_gaul.24
+			p:2265 = {
+				add_special_pop = {
+					text = "add_1_artist_tt"
+					type = merchant
+					count = 1
+				}
+			}
         }
     }
 	
@@ -379,15 +423,18 @@
         }
 		
         allow = {
-			region:germania_region = {
-	        	any_region_province = {
-					has_owner = yes
-	        		owner = {
-                        alliance_with = root
-						country_culture_group = germanic
-	        		}
-	        	}
-			}	
+			custom_tooltip = {
+				text = barbaricum_gaul_wol_task_14_tt
+				region:germania_region = {
+					any_region_province = {
+						has_owner = yes
+						owner = {
+							alliance_with = root
+							country_culture_group = germanic
+						}
+					}
+				}
+			}
 		}
 
         on_completion = {
@@ -405,14 +452,19 @@
 			primary_culture = ubian
 		}
 
-
         allow = {
 			capital_scope = {
 				fort_level >= 2
+				province_has_special_pop = {
+					text = "prov_has_1_architect_tt"
+					type = architect
+					count = 1
+				}
 			}
         }
 
         on_completion = {
+			add_centralization = 25
 			capital_scope = {
 				add_province_modifier = {
 					name = "ubian_capital_fortified"
@@ -432,6 +484,13 @@
 
         allow = {
 			owns = 2350
+			p:2350 = {
+				province_has_special_pop = {
+					text = "prov_has_1_priest_tt"
+					type = priest
+					count = 1
+				}
+			}
 			political_influence > 50
         }
 

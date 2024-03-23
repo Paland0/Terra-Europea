@@ -56,6 +56,11 @@ me_gaul_wol_te.2 = { #Celtic Sacrifice
 			limit = { 
 				dominant_province_religion = druidism 
 				NOT = { has_province_modifier = la_tene_modifier }
+				province_has_special_pop = {
+					text = "prov_has_1_priest_tt"
+					type = priest
+					count = 1
+				}
 			}
 			add_province_modifier = {
 				name = "la_tene_modifier"
