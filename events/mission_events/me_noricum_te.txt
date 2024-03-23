@@ -1,0 +1,655 @@
+﻿namespace = me_noricum_te
+
+############################################################################################
+############################# Noricum
+############################################################################################
+
+me_noricum_te.1 = { #Noricum Start
+	type = country_event
+	title = "me_noricum_te.1.t"
+	desc = "me_noricum_te.1.desc"
+
+	picture = celtic_religious_festival
+
+	right_portrait = c:NRC.current_ruler
+	right_portrait = c:X19.current_ruler
+	right_portrait = c:BRE.current_ruler
+	left_portrait = c:SVC.current_ruler
+	left_portrait = c:X20.current_ruler
+	left_portrait = c:X21.current_ruler
+
+
+	option = {
+		name = "me_noricum_te.1.a"
+		current_ruler = {
+			add_trait = ambitious
+		}
+	}
+}
+
+me_noricum_te.2 = { #Noricum Vassals
+	type = country_event
+	title = "me_noricum_te.2.t"
+	desc = "me_noricum_te.2.desc"
+
+	picture = celtic_religious_festival
+
+	right_portrait = c:NRC.current_ruler
+	right_portrait = c:X19.current_ruler
+	right_portrait = c:BRE.current_ruler
+	left_portrait = c:SVC.current_ruler
+	left_portrait = c:X20.current_ruler
+	left_portrait = c:X21.current_ruler
+	
+	immediate = {
+		root = {
+			save_scope_as = norican_king
+		}
+	}
+
+
+	option = {
+		name = "me_noricum_te.2.a"
+		every_country = {
+			limit = {
+				has_land = yes
+				primary_culture = noric
+				NOT = { THIS = scope:norican_king }
+				OR = {
+					alliance_with = scope:norican_king
+					opinion = {
+						target = scope:norican_king
+						value >= 25
+					}
+				}
+			}
+			trigger_event = me_noricum_te.3
+		}
+		
+	}
+}
+
+me_noricum_te.3 = { #Noricum Emissaries
+	type = country_event
+	title = "me_noricum_te.3.t"
+	desc = "me_noricum_te.3.desc"
+
+	picture = celtic_religious_festival
+
+	right_portrait = c:NRC.current_ruler
+	right_portrait = c:X19.current_ruler
+	right_portrait = c:BRE.current_ruler
+	left_portrait = c:SVC.current_ruler
+	left_portrait = c:X20.current_ruler
+	left_portrait = c:X21.current_ruler
+
+
+	option = {
+		name = "me_noricum_te.3.a"
+		scope:norican_king = {
+			make_subject = {
+				target = root
+				type = feudatory
+			}
+			trigger_event = me_noricum_te.4
+		}
+		ai_chance = {
+			factor = 20
+		}
+	}
+	option = {
+		name = "me_noricum_te.3.b"
+		scope:norican_king = {
+			trigger_event = me_noricum_te.5
+		}
+		ai_chance = {
+			factor = 0
+		}
+	}
+}
+
+me_noricum_te.4 = { #Vassal Accepts
+	type = country_event
+	title = "me_noricum_te.4.t"
+	desc = "me_noricum_te.4.desc"
+
+	picture = celtic_religious_festival
+
+	right_portrait = c:NRC.current_ruler
+	right_portrait = c:X19.current_ruler
+	right_portrait = c:BRE.current_ruler
+	left_portrait = c:SVC.current_ruler
+	left_portrait = c:X20.current_ruler
+	left_portrait = c:X21.current_ruler
+
+
+	option = {
+		name = "me_noricum_te.4.a"
+	}
+}
+
+me_noricum_te.5 = { #Vassal Declines
+	type = country_event
+	title = "me_noricum_te.5.t"
+	desc = "me_noricum_te.5.desc"
+
+	picture = celtic_religious_festival
+
+	right_portrait = c:NRC.current_ruler
+	right_portrait = c:X19.current_ruler
+	right_portrait = c:BRE.current_ruler
+	left_portrait = c:SVC.current_ruler
+	left_portrait = c:X20.current_ruler
+	left_portrait = c:X21.current_ruler
+
+
+	option = {
+		name = "me_noricum_te.5.a"
+		
+	}
+}
+
+me_noricum_te.6 = { #Norican Unification - Start
+	type = country_event
+	title = "me_noricum_te.6.t"
+	desc = "me_noricum_te.6.desc"
+
+	picture = celtic_religious_festival
+
+	right_portrait = c:NRC.current_ruler
+	right_portrait = c:X19.current_ruler
+	right_portrait = c:BRE.current_ruler
+	left_portrait = c:SVC.current_ruler
+	left_portrait = c:X20.current_ruler
+	left_portrait = c:X21.current_ruler
+	
+	immediate = {
+		root = {
+			save_scope_as = norican_king
+		}
+	}
+
+
+	option = {
+		name = "me_noricum_te.6.a"
+		add_political_influence = -50
+	}
+}
+
+me_noricum_te.600 = { #Norican Unification - End
+	type = country_event
+	title = "me_noricum_te.600.t"
+	desc = "me_noricum_te.600.desc"
+
+	picture = celtic_religious_festival
+
+	left_portrait = root.current_ruler
+
+
+	option = {
+		name = "me_noricum_te.600.a"
+		change_country_name = "NORICUM_NAME"
+		if = {
+			limit = { is_tribal = yes }
+			add_country_modifier = {
+				name = civilized_tribe
+				duration = 5475
+			}
+			change_government = despotic_monarchy
+			switch_government_type_event_clearup_effect = yes
+		}
+		hidden_effect = {
+			change_country_adjective = "NORICUM_ADJECTIVE"
+			change_country_color =  "noricum_color"
+			change_country_tag = NRM
+		}
+		every_subject = {
+			limit = {
+				primary_culture = noric
+				NOT = { THIS = root }
+			}
+			every_owned_province = { set_conquered_by = root }
+		}
+		current_ruler = {
+			add_trait = silver_tongued
+		}
+	}
+}
+
+me_noricum_te.7 = { #Delegation to Senate - Start
+	type = country_event
+	title = "me_noricum_te.7.t"
+	desc = "me_noricum_te.7.desc"
+
+	picture = celtic_religious_festival
+
+	left_portrait = c:ROM.current_ruler
+	right_portrait = scope:noricum_delegation_scope.current_ruler
+	
+	immediate = {
+		random_country = {
+			limit = {
+				tag = NRM
+			}
+			save_scope_as = noricum_delegation_scope
+		}
+	}
+
+
+	option = {
+		name = "me_noricum_te.7.a"
+		scope:noricum_delegation_scope ={
+			trigger_event = me_noricum_te.8
+		}
+		
+		ai_chance = {
+			factor = 75
+		}
+	}
+	option = {
+		name = "me_noricum_te.7.b"
+		scope:noricum_delegation_scope ={
+			trigger_event = me_noricum_te.9
+		}
+		ai_chance = {
+			factor = 25
+		}
+	}
+}
+
+me_noricum_te.8 = { #Delegation to Senate - Yes
+	type = country_event
+	title = "me_noricum_te.8.t"
+	desc = "me_noricum_te.8.desc"
+
+	picture = celtic_religious_festival
+
+	right_portrait = c:ROM.current_ruler
+	left_portrait = root.current_ruler
+
+
+	option = {
+		name = "me_noricum_te.8.a"
+		add_alliance = c:ROM
+	}
+}
+
+me_noricum_te.9 = { #Delegation to Senate - Start
+	type = country_event
+	title = "me_noricum_te.9.t"
+	desc = "me_noricum_te.9.desc"
+
+	picture = celtic_religious_festival
+
+	right_portrait = c:ROM.current_ruler
+	left_portrait = root.current_ruler
+
+
+	option = {
+		name = "me_noricum_te.9.a"
+		custom_tooltip = no_effect_tooltip
+	}
+}
+
+me_noricum_te.10 = { #Royal Blood
+	type = country_event
+	title = "me_noricum_te.10.t"
+	desc = "me_noricum_te.10.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler 
+	left_portrait = scope:norican_spouse 
+	right_portrait = scope:norican_firstborn
+	right_portrait = scope:norican_secondborn
+	right_portrait = scope:norican_thirdborn
+	
+	immediate = {
+		random_character = {
+			limit = { is_spouse_of = root.current_ruler }
+			save_scope_as = norican_spouse
+		}
+		random_character = {
+			limit = { has_trait = first_born }
+			save_scope_as = norican_firstborn
+		}
+		random_character = {
+			limit = { has_trait = second_born }
+			save_scope_as = norican_secondborn
+		}
+		random_character = {
+			limit = { has_trait = third_born }
+			save_scope_as = norican_thirdborn
+		}
+	}
+
+
+	option = {
+		name = "me_noricum_te.10.a"
+		current_ruler = {
+			add_zeal = 1
+			add_martial = 1
+			add_finesse = 1
+			add_charisma = 1
+			add_popularity = 10
+		}
+		random_character = {
+			limit = {
+				is_primary_heir = yes
+				has_trait = first_born
+			}
+			add_zeal = 1
+			add_martial = 1
+			add_finesse = 1
+			add_charisma = 1
+			add_trait = lustful
+		}
+	}
+}
+
+me_noricum_te.11 = { #Spread our Dynasty
+	type = country_event
+	title = "me_noricum_te.11.t"
+	desc = "me_noricum_te.11.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler 
+	left_portrait = scope:norican_spouse
+	right_portrait = scope:norican_heir
+	
+	immediate = {
+		random_character = {
+			limit = { is_spouse_of = root.current_ruler }
+			save_scope_as = norican_spouse
+		}
+		random_character = {
+			limit = { 
+				OR = {
+					has_trait = second_born
+					has_trait = third_born
+					has_trait = fourth_born
+					has_trait = fifth_born
+					has_trait = sixth_born
+					has_trait = seventh_born
+					has_trait = eighth_born
+				}
+				is_primary_heir = no
+				is_male = yes
+				is_adult = yes 
+			}
+			save_scope_as = norican_heir
+		}
+		random_subject = {
+			limit = {
+                is_ai = yes
+				num_of_cities >=4
+			}
+			save_scope_as = norican_subject_monarchy
+		}
+	}
+
+
+	option = {
+		name = "me_noricum_te.11.a"
+		add_legitimacy = 20
+		scope:norican_heir = {
+			move_country = scope:norican_subject_monarchy
+		}
+		scope:norican_subject_monarchy = {
+			change_government = despotic_monarchy
+			set_as_ruler = scope:norican_heir
+		}
+	}
+}
+
+me_noricum_te.12 = { #Norico Est Imperare Orbi Universo
+	type = country_event
+	title = "me_noricum_te.12.t"
+	desc = "me_noricum_te.12.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+
+
+	option = {
+		name = "me_noricum_te.12.a"
+		add_3_free_province_investments = yes
+		add_legitimacy = 20
+	}
+}
+
+me_noricum_te.13 = { #Altar of Virunum
+	type = country_event
+	title = "me_noricum_te.13.t"
+	desc = "me_noricum_te.13.desc"
+	
+	goto_location = p:3671
+
+	picture = celtic_religious_festival
+
+	left_portrait = root.current_ruler
+
+
+	option = {
+		name = "me_noricum_te.13.a"
+		p:3671 = {
+			add_province_modifier = {
+				name = altar_of_virunum
+				duration = -1
+			}
+			create_state_pop = citizen
+			create_state_pop = citizen
+			create_state_pop = freemen
+			create_state_pop = freemen
+		}
+	}
+}
+
+me_noricum_te.14 = { #Norican Dacia
+	type = country_event
+	title = "me_noricum_te.14.t"
+	desc = "me_noricum_te.14.desc"
+
+	picture = celtic_religious_festival
+
+	left_portrait = root.current_ruler
+
+
+	option = {
+		name = "me_noricum_te.14.a"
+		add_country_modifier = {
+			name = norican_dacia #defensiveness, fort cost
+			duration = 7300
+		}
+		add_military_experience = 10
+	}
+}
+
+me_noricum_te.15 = { #Ferrum Noricum - Start Smithing
+	type = country_event
+	title = "me_noricum_te.15.t"
+	desc = "me_noricum_te.15.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+
+
+	option = {
+		name = "me_noricum_te.15.a"
+		add_treasury = -250
+	}
+}
+
+me_noricum_te.16 = { #Ferrum Noricum - End
+	type = country_event
+	title = "me_noricum_te.16.t"
+	desc = "me_noricum_te.16.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+
+
+	option = {
+		name = "me_noricum_te.16.a"
+		add_country_modifier = {
+			name = noricum_ferrum_noricum_mod #heavy inf attack + recruit cost
+			duration = -1
+		}
+	}
+}
+
+
+me_noricum_te.17 = {							# Emissaries to Rome - Roman King
+    type = country_event
+    title = me_noricum_te.17.t
+	desc = me_noricum_te.17.desc
+    picture = romans_marching
+    
+    left_portrait = current_ruler
+	right_portrait = scope:noricum_delegation_scope.current_ruler
+	right_portrait = scope:norican_king_for_rome
+	
+	immediate = {
+		random_country = {
+			limit = { tag = NRM }
+			save_scope_as = noricum_delegation_scope
+		}
+		scope:noricum_delegation_scope = {
+			random_character = {
+				limit = {
+					OR = {
+						has_trait = second_born
+						has_trait = third_born
+						has_trait = fourth_born
+						has_trait = fifth_born
+						has_trait = sixth_born
+						has_trait = seventh_born
+						has_trait = eighth_born
+					}
+					is_primary_heir = no
+					is_male = yes
+					is_adult = yes
+				}
+				save_scope_as = norican_king_for_rome
+			}
+		}
+	}
+	
+	option = { #yes
+		name = me_noricum_te.17.a
+		scope:noricum_delegation_scope = {
+			trigger_event = me_noricum_te.18
+		}
+		scope:norican_king_for_rome = {
+			move_country = c:ROM
+		}
+		scope:noricum_delegation_scope= {
+			make_subject = {
+    			target = c:ROM
+    			type = client_state
+    		}
+		}
+		c:ROM = {
+			change_government = despotic_monarchy
+			set_as_ruler = scope:norican_king_for_rome
+			add_treasury = 500
+			change_country_name = "roman_kingdom_name"
+		}
+		ai_chance = {
+			factor = 5
+			modifier = {
+				c:ROM.current_ruler = {
+					OR = {
+						has_trait = submissive
+						has_trait = coward
+					}
+				}
+				factor = 2
+			}
+			modifier = {
+				c:ROM = { num_of_cities <= 20 }
+				factor = 2
+			}
+			modifier = {
+				c:ROM = { num_of_cities <= 50 }
+				factor = 4
+			}
+			modifier = {
+				c:ROM = { num_of_cities <= 25 }
+				factor = 10
+			}
+			
+		}
+				
+	}
+	option = { #no
+		name = me_noricum_te.17.b
+		scope:noricum_delegation_scope = {
+			trigger_event = me_noricum_te.19
+		}
+		ai_chance = {
+			factor = 5
+			modifier = {
+				c:ROM = { num_of_cities >= 200 }
+				factor = 5
+			}
+		}
+	}
+}
+
+me_noricum_te.18 = { #Roman King - Yes
+	type = country_event
+	title = "me_noricum_te.18.t"
+	desc = "me_noricum_te.18.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+
+
+	option = {
+		name = "me_noricum_te.18.a"
+	}
+}
+
+me_noricum_te.19 = { #Roman King - No
+	type = country_event
+	title = "me_noricum_te.19.t"
+	desc = "me_noricum_te.19.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+
+
+	option = {
+		name = "me_noricum_te.19.a"
+		add_treasury = 500
+	}
+}
+
+me_noricum_te.20 = { #Roman Rival
+	type = country_event
+	title = "me_noricum_te.20.t"
+	desc = "me_noricum_te.20.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+
+
+	option = {
+		name = "me_noricum_te.20.a"
+		add_military_experience = 20
+		current_ruler = {
+			family = {
+				add_prestige = 500
+			}
+			add_popularity = 20
+		}
+	}
+}

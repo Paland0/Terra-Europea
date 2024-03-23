@@ -28,7 +28,7 @@
 
     on_start = {
         start_mission_ai_effect = yes
-		trigger_event = flavor_gaul.81
+		trigger_event = me_noricum_te.1
     }
 
     on_abort = {
@@ -91,7 +91,7 @@
 
         on_completion = {
 			custom_tooltip = barbaricum_noricum_mission_task_1_reward_tt #send envoys to Noricans and they might become feudatories
-			trigger_event = flavor_gaul.82 # 83,84,85
+			trigger_event = me_noricum_te.2 # 3,4,5
         }
     }
 	
@@ -129,7 +129,7 @@
         }
 		
 		on_start = {
-			trigger_event = flavor_gaul.86
+			trigger_event = me_noricum_te.6
 			show_as_tooltip = {
 				add_political_influence = -50
 			}
@@ -140,7 +140,7 @@
 				change_government = despotic_monarchy
 				change_country_name = "NORICUM_NAME"
 			}
-			trigger_event = flavor_gaul.87
+			trigger_event = me_noricum_te.600
 			custom_tooltip = barbaricum_noricum_claims_3_tt
 			hidden_effect = {
 				area:alpes_raetiae_orientalis = { mission_area_claim_effect = yes }
@@ -270,7 +270,7 @@
 		
 		on_start = {
 			c:ROM = {
-				trigger_event = flavor_gaul.87 #answers 88 + 89
+				trigger_event = me_noricum_te.7 #answers 8 + 9
 				days = { 360 365 }
 			}
 		}
@@ -319,7 +319,7 @@
 					add_charisma = 1
 				}
 			}
-			trigger_event = flavor_gaul.90
+			trigger_event = me_noricum_te.10
         }
     }
 	
@@ -354,7 +354,7 @@
 
         on_completion = {
 			custom_tooltip = barbaricum_noricum_mission_task_8_reward_tt
-			trigger_event = flavor_gaul.91
+			trigger_event = me_noricum_te.11
 			show_as_tooltip = {
 				add_legitimacy = 20
 			}
@@ -413,7 +413,7 @@
 		on_start = {
 			c:ROM = {
 				trigger_event = {
-					id = flavor_gaul.97 # 98 = yes, 99 = no
+					id = me_noricum_te.17 # 18 = yes, 19 = no
 					days = { 170 175 }
 				}
 			}
@@ -458,7 +458,7 @@
 					add_popularity = 20
 				}
 			}
-			trigger_event = flavor_gaul.100
+			trigger_event = me_noricum_te.20
         }
     }
 	
@@ -468,7 +468,7 @@
 		final = yes
 
         allow = {
-			num_of_cities >= 100
+			num_of_cities >= 20
         }
 
         on_completion = {
@@ -476,7 +476,7 @@
 				add_3_free_province_investments = yes
 				add_legitimacy = 20
 			}
-			trigger_event = flavor_gaul.92
+			trigger_event = me_noricum_te.12
         }
     }
 	
@@ -517,7 +517,7 @@
 					create_state_pop = freemen
 				}
 			}
-			trigger_event = flavor_gaul.93
+			trigger_event = me_noricum_te.13
         }
     }
 	
@@ -816,7 +816,7 @@
 				}
 				add_military_experience = 10
 			}
-			trigger_event = flavor_gaul.94
+			trigger_event = me_noricum_te.14
         }
     }
 	
@@ -886,7 +886,7 @@
 			show_as_tooltip = {
 				add_treasury = -250
 			}
-			trigger_event = flavor_gaul.95
+			trigger_event = me_noricum_te.15
 		}
 
         on_completion = {
@@ -896,7 +896,7 @@
 					duration = -1
 				}
 			}
-			trigger_event = flavor_gaul.96
+			trigger_event = me_noricum_te.16
         }
     }
 	

@@ -1,0 +1,840 @@
+﻿namespace = me_vindelicia_te
+
+######################################################
+################# Vindelicia
+#####################################################
+
+me_vindelicia_te.1 = { #Vindelician Start
+	type = country_event
+	title = "me_vindelicia_te.1.t"
+	desc = "me_vindelicia_te.1.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+	right_portrait = root.job_holder:office_high_priest
+
+
+
+	option = { #Ruler has vision of what great things could be
+		name = "me_vindelicia_te.1.a"
+		current_ruler = {
+			add_zeal = 1
+		}
+	}
+}
+
+me_vindelicia_te.2 = { #Seek Spiritual Guidance Start
+	type = country_event
+	title = "me_vindelicia_te.2.t"
+	desc = "me_vindelicia_te.2.desc"
+
+	picture = celtic_religious_festival
+
+	left_portrait = root.current_ruler
+	right_portrait = root.job_holder:office_high_priest
+
+
+
+	option = { 
+		name = "me_vindelicia_te.2.a"
+		current_ruler = {
+			add_gold = -50
+		}
+	}
+}
+
+me_vindelicia_te.3 = { #Seek Spiritual Guidance End
+	type = country_event
+	title = "me_vindelicia_te.3.t"
+	desc = "me_vindelicia_te.3.desc"
+
+	picture = celtic_religious_festival
+
+	left_portrait = root.current_ruler
+	right_portrait = root.job_holder:office_high_priest
+
+
+
+	option = { 
+		name = "me_vindelicia_te.3.a"
+		custom_tooltip = barbaricum_vindelicia_mission_task_1_claims_tt
+		current_ruler = {
+			add_trait = pious
+		}
+	}
+}
+
+me_vindelicia_te.4 = { #Founded Holy Site
+	type = country_event
+	title = "me_vindelicia_te.4.t"
+	desc = "me_vindelicia_te.4.desc"
+
+	picture = celtic_religious_festival
+
+	left_portrait = root.current_ruler
+	right_portrait = root.job_holder:office_high_priest
+
+
+
+	option = { 
+		name = "me_vindelicia_te.4.a"
+		custom_tooltip = barbaricum_vindelicia_mission_task_2_claims_tt
+		random_owned_province = {
+			limit = {
+				is_holy_site = yes
+			}
+			create_state_pop = tribesmen
+			create_state_pop = tribesmen
+		}
+	}
+}
+
+me_vindelicia_te.5 = { #Search for Treasure Start
+	type = country_event
+	title = "me_vindelicia_te.5.t"
+	desc = "me_vindelicia_te.5.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+
+
+	option = { #Our envoys will tell everyone that our ruler wants to buy some nice treasures
+		name = "me_vindelicia_te.5.a"
+	}
+}
+
+me_vindelicia_te.6 = { #Search for Treasure End
+	type = country_event
+	title = "me_vindelicia_te.6.t"
+	desc = "me_vindelicia_te.6.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+
+
+	option = { 
+		name = "me_vindelicia_te.6.a"
+		add_treasury = -200
+		create_country_treasure = {
+            key = "cermonial_owl_swords_vin"
+            icon = "treasure_chest"
+            modifier = {
+				local_manpower_modifier = 0.2
+				local_start_experience = 20
+				local_freemen_output = 0.2
+            }
+        }
+	}
+	
+	option = { 
+		name = "me_vindelicia_te.6.b"
+		add_treasury = -200
+		create_country_treasure = {
+            key = "amber_collier_vin"
+            icon = "treasure_chest"
+            modifier = {
+				local_citizen_happyness = 0.1
+				local_commerce_value_modifier = 0.1
+            }
+        }
+	}
+	
+	option = { 
+		name = "me_vindelicia_te.6.c"
+		add_treasury = -200
+		create_country_treasure = {
+            key = "etruscan_statue_vin"
+            icon = "treasure_chest"
+            modifier = {
+				local_research_points_modifier = 0.1
+				local_country_civilization_value = 10
+            }
+        }
+	}
+	
+	option = { 
+		name = "me_vindelicia_te.6.d"
+		add_treasury = -600
+		create_country_treasure = {
+            key = "cermonial_owl_swords_vin"
+            icon = "treasure_chest"
+            modifier = {
+				local_manpower_modifier = 0.2
+				local_start_experience = 20
+				local_freemen_output = 0.2
+            }
+        }
+		create_country_treasure = {
+            key = "amber_collier_vin"
+            icon = "treasure_chest"
+            modifier = {
+				local_citizen_happyness = 0.1
+				local_commerce_value_modifier = 0.1
+            }
+        }
+		create_country_treasure = {
+            key = "etruscan_statue_vin"
+            icon = "treasure_chest"
+            modifier = {
+				local_research_points_modifier = 0.1
+				local_country_civilization_value = 10
+            }
+        }
+	}
+}
+
+me_vindelicia_te.7 = { #Converted Rhaetian Heretics
+	type = country_event
+	title = "me_vindelicia_te.7.t"
+	desc = "me_vindelicia_te.7.desc"
+
+	picture = celtic_sacrifice
+
+	left_portrait = root.current_ruler
+	right_portrait = root.job_holder:office_high_priest
+
+
+
+	option = { 
+		name = "me_vindelicia_te.7.a"
+		current_ruler = {
+			add_trait = zealous
+		}
+		every_character = {
+			limit = {
+				has_office = office_high_priest
+			}
+			add_trait = zealous
+			add_zeal = 2
+		}
+	}
+}
+
+me_vindelicia_te.8 = { #The Holy Sites of Vindelicia
+	type = country_event
+	title = "me_vindelicia_te.8.t"
+	desc = "me_vindelicia_te.8.desc"
+
+	picture = celtic_religious_festival
+
+	left_portrait = root.current_ruler
+	right_portrait = root.job_holder:office_high_priest
+
+
+
+	option = { 
+		name = "me_vindelicia_te.8.a"
+		current_ruler = {
+			if = {
+				limit = {
+					NOT = {
+						has_trait = pious
+					}
+				}
+				add_trait = pious
+				add_zeal = 2
+			}
+			else = {
+				add_zeal = 3
+			}
+		}
+		add_country_modifier = {
+			name = vindelician_holy_sites_mod
+			duration 10950
+		}
+	}
+}
+
+me_vindelicia_te.9 = { #Celtic Metropolis
+	type = country_event
+	title = "me_vindelicia_te.9.t"
+	desc = "me_vindelicia_te.9.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+	right_portrait = root.job_holder:office_wise_person
+	right_portrait = root.job_holder:office_elder
+	left_portrait = root.job_holder:office_high_priest
+
+
+
+	option = { 
+		name = "me_vindelicia_te.9.a"
+		p:3773 = {
+			create_state_pop = nobles
+			create_state_pop = nobles
+			create_state_pop = nobles
+			create_state_pop = nobles
+			add_permanent_province_modifier = {
+				name = vindelician_metropolis
+			}
+		}
+	}
+}
+
+me_vindelicia_te.10 = { #Golden Cult Tree
+	type = country_event
+	title = "me_vindelicia_te.10.t"
+	desc = "me_vindelicia_te.10.desc"
+
+	picture = celtic_religious_festival
+
+	left_portrait = root.current_ruler
+	right_portrait = root.job_holder:office_high_priest
+	right_portrait = root.job_holder:office_elder
+	left_portrait = root.job_holder:office_wise_person
+
+
+
+	option = { 
+		name = "me_vindelicia_te.10.a"
+		create_country_treasure = {
+			key = "vindelicia_golden_cult_tree"
+			icon = "treasure_chest"
+			modifier = {
+				local_pop_assimilation_speed = 0.2
+				local_pop_conversion_speed = 0.2
+				happiness_for_same_religion_modifier = 0.1
+			}
+		}
+		if = {
+			limit = {
+				has_law = absolute_authority
+			}
+			change_government = theocratic_monarchy
+		}
+		else = {
+			change_government =theocratic_republic 
+		}
+	}
+	
+	option = { #stay tribal
+		name = "me_vindelicia_te.10.b"
+		show_as_tooltip = {
+			create_country_treasure = {
+				key = "vindelicia_golden_cult_tree"
+				icon = "treasure_chest"
+				modifier = {
+					local_pop_assimilation_speed = 0.2
+					local_pop_conversion_speed = 0.2
+					happiness_for_same_religion_modifier = 0.1
+				}
+			}
+		}
+	}
+}
+
+me_vindelicia_te.11 = { #United Vindelicia
+	type = country_event
+	title = "me_vindelicia_te.11.t"
+	desc = "me_vindelicia_te.11.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+	right_portrait = root.job_holder:office_high_priest
+	right_portrait = root.job_holder:office_elder
+	left_portrait = root.job_holder:office_wise_person
+
+
+
+	option = { 
+		name = "me_vindelicia_te.11.a"
+		change_country_name = "VINDELICIA_NAME"
+		hidden_effect = {
+			change_country_adjective = "VINDELICIA_ADJ"
+			change_country_color =  "illyria_color" #maybe find better colour
+			#change_country_tag = VIN # need to define that
+		}
+		custom_tooltip = barbaricum_vindelicia_mission_task_8_claims_tt
+	}
+}
+
+me_vindelicia_te.12 = { #Crossed the Danube
+	type = country_event
+	title = "me_vindelicia_te.12.t"
+	desc = "me_vindelicia_te.12.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+	right_portrait = root.job_holder:office_warchief
+
+
+
+	option = { 
+		name = "me_vindelicia_te.12.a"
+		current_ruler = {
+			add_popularity = 20
+		}
+	}
+}
+
+me_vindelicia_te.13 = { #Helvetian Gold
+	type = country_event
+	title = "me_vindelicia_te.13.t"
+	desc = "me_vindelicia_te.13.desc"
+
+	picture = looting
+
+	left_portrait = root.current_ruler
+	right_portrait = root.job_holder:office_warchief
+
+
+
+	option = { 
+		name = "me_vindelicia_te.13.a"
+		add_treasury = 400
+		custom_tooltip = barbaricum_vindelicia_mission_task_10_claims_tt
+	}
+}
+
+me_vindelicia_te.14 = { #Lacus Raetiae Brigantinus
+	type = country_event
+	title = "me_vindelicia_te.14.t"
+	desc = "me_vindelicia_te.14.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+	right_portrait = root.job_holder:office_elder
+
+
+
+	option = { 
+		name = "me_vindelicia_te.14.a"
+		random_owned_province = {
+			limit = {
+				OR = {
+					province_id = 3635
+					province_id = 3637
+					province_id = 3639
+				}
+				has_province_rank = settlement
+			}
+			custom_tooltip = "time_to_complete_city_tt"
+			hidden_effect = {
+				add_province_modifier = {
+					name = founding_city_in_progress
+					duration = 730
+				}
+			}
+		}
+		p:3636 = {
+			create_state_pop = freemen
+			create_state_pop = freemen
+		}
+	}
+}
+
+me_vindelicia_te.15 = { #Oppidum of Venaxamodurum
+	type = country_event
+	title = "me_vindelicia_te.15.t"
+	desc = "me_vindelicia_te.15.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+	right_portrait = root.job_holder:office_elder
+
+
+
+	option = { 
+		name = "me_vindelicia_te.15.a"
+		add_centralization = 10
+		add_country_modifier = {
+			name = city_founder_vindelicia
+			duration = 7300
+		}
+	}
+}
+
+me_vindelicia_te.16 = { #Center of Trade - should be centre but 'Muricans like to flip letters 
+	type = country_event
+	title = "me_vindelicia_te.16.t"
+	desc = "me_vindelicia_te.16.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+	right_portrait = root.job_holder:office_elder
+
+
+
+	option = { 
+		name = "me_vindelicia_te.16.a"
+		add_treasury = 200
+		add_country_modifier = {
+			name = vindelicia_centre_of_trade
+			duration = 7300
+		}
+	}
+}
+
+me_vindelicia_te.17 = { #Build the Iron Horse Start
+	type = country_event
+	title = "me_vindelicia_te.17.t"
+	desc = "me_vindelicia_te.17.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+	right_portrait = scope:iron_horse_builder
+	
+	immediate = {
+		create_character = {
+			culture = root.culture
+			religion = root.religion
+			female = no
+			age = 35
+			no_stats = yes
+			hidden_effect = {
+				add_trait = founder
+				average_martial_effect = yes
+				good_charisma_effect = yes
+				amazing_finesse_effect = yes
+				good_zeal_effect = yes
+			}
+			save_scope_as = iron_horse_builder
+		}
+	}
+
+
+
+	option = { 
+		name = "me_vindelicia_te.17.a"
+		add_treasury = -200
+	}
+}
+
+me_vindelicia_te.18 = { #Build the Iron Horse Progress
+	type = country_event
+	title = "me_vindelicia_te.18.t"
+	desc = "me_vindelicia_te.18.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+	right_portrait = scope:iron_horse_builder
+
+
+
+	option = { 
+		name = "me_vindelicia_te.18.a"
+	}
+}
+
+me_vindelicia_te.19 = { #Build the Iron Horse End
+	type = country_event
+	title = "me_vindelicia_te.19.t"
+	desc = "me_vindelicia_te.19.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+	right_portrait = scope:iron_horse_builder
+
+
+
+	option = { 
+		name = "me_vindelicia_te.19.a"
+		p:3773 = {
+			add_permanent_province_modifier = {
+				name = iron_horse_vindelicia
+			}
+		}
+		add_centralization = 10
+	}
+}
+
+me_vindelicia_te.20 = { #The Land of the Oppida
+	type = country_event
+	title = "me_vindelicia_te.20.t"
+	desc = "me_vindelicia_te.20.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+	right_portrait = root.job_holder:office_elder
+
+
+
+	option = { 
+		name = "me_vindelicia_te.20.a"
+		add_country_modifier = {
+			name = land_of_the_oppida_vindelicia
+			duration = -1
+		}
+		random_owned_province = {
+			limit = {
+				has_city_status = yes
+			}
+			create_state_pop = citizen
+			create_state_pop = citizen
+			create_state_pop = freemen
+			create_state_pop = freemen
+		}
+		current_ruler = {
+			add_trait = founder
+		}
+	}
+}
+
+me_vindelicia_te.21 = { #Rectangular Enclosed Ditches = Viereckschanze
+	type = country_event
+	title = "me_vindelicia_te.21.t"
+	desc = "me_vindelicia_te.21.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+	left_portrait = c:BOA.current_ruler
+	right_portrait = c:MCM.current_ruler
+	right_portrait = c:SMN.current_ruler
+
+
+
+	option = { 
+		name = "me_vindelicia_te.21.a"
+		custom_tooltip = barbaricum_vindelicia_mission_task_16_claims_tt
+		random_owned_province = {
+			limit = {
+				has_province_rank = settlement
+				fort_level >= 1
+			}
+			add_permanent_province_modifier = {
+				name = viereckschanzen_modifier
+			}
+		}
+	}
+}
+
+me_vindelicia_te.22 = { #Boihaemian Threat
+	type = country_event
+	title = "me_vindelicia_te.22.t"
+	desc = "me_vindelicia_te.22.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+	right_portrait = root.job_holder:office_warchief
+
+
+
+	option = { 
+		name = "me_vindelicia_te.22.a"
+		add_stability = 10
+		add_country_modifier = {
+			name = vindelicia_dealt_with_bohemia
+			duration = 7300
+		}
+	}
+}
+
+me_vindelicia_te.23 = { #Control the Alpine Passes
+	type = country_event
+	title = "me_vindelicia_te.23.t"
+	desc = "me_vindelicia_te.23.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+	right_portrait = root.job_holder:office_warchief
+
+
+
+	option = { 
+		name = "me_vindelicia_te.23.a"
+		custom_tooltip = barbaricum_vindelicia_mission_task_18_claims_tt
+	}
+}
+
+me_vindelicia_te.24 = { #The Southern Sea
+	type = country_event
+	title = "me_vindelicia_te.24.t"
+	desc = "me_vindelicia_te.24.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+
+
+
+	option = { 
+		name = "me_vindelicia_te.24.a"
+		p:3606 = {
+			if = {
+				limit = {
+					NOR = { 
+						has_province_rank = city 
+						has_province_rank = city_metropolis
+					} 
+				}
+				custom_tooltip = "time_to_complete_city_tt"
+				hidden_effect = {
+					add_province_modifier = {
+						name = founding_city_in_progress
+						duration = 730
+					}
+				}
+				trigger_event = {
+					id = state_improvement.6
+					days = 730
+				}
+			}
+			else = { 
+				create_state_pop = citizen
+				create_state_pop = freemen
+				create_state_pop = freemen
+				create_state_pop = freemen
+			}
+		}
+	}
+	
+	option = { 
+		name = "me_vindelicia_te.24.b"
+		p:3598 = {
+			if = {
+				limit = {
+					NOR = { 
+						has_province_rank = city 
+						has_province_rank = city_metropolis
+					} 
+				}
+				custom_tooltip = "time_to_complete_city_tt"
+				hidden_effect = {
+					add_province_modifier = {
+						name = founding_city_in_progress
+						duration = 730
+					}
+				}
+				trigger_event = {
+					id = state_improvement.6
+					days = 730
+				}
+			}
+			else = { 
+				create_state_pop = citizen
+				create_state_pop = freemen
+				create_state_pop = freemen
+				create_state_pop = freemen
+			}
+		}
+	}
+	
+	option = { 
+		name = "me_vindelicia_te.24.c"
+		p:4018 = {
+			if = {
+				limit = {
+					NOR = { 
+						has_province_rank = city 
+						has_province_rank = city_metropolis
+					} 
+				}
+				custom_tooltip = "time_to_complete_city_tt"
+				hidden_effect = {
+					add_province_modifier = {
+						name = founding_city_in_progress
+						duration = 730
+					}
+				}
+				trigger_event = {
+					id = state_improvement.6
+					days = 730
+				}
+			}
+			else = { 
+				create_state_pop = citizen
+				create_state_pop = freemen
+				create_state_pop = freemen
+				create_state_pop = freemen
+			}
+		}
+	}
+	
+	option = { 
+		name = "me_vindelicia_te.24.d"
+		p:3593 = {
+			if = {
+				limit = {
+					NOR = { 
+						has_province_rank = city 
+						has_province_rank = city_metropolis
+					} 
+				}
+				custom_tooltip = "time_to_complete_city_tt"
+				hidden_effect = {
+					add_province_modifier = {
+						name = founding_city_in_progress
+						duration = 730
+					}
+				}
+				trigger_event = {
+					id = state_improvement.6
+					days = 730
+				}
+			}
+			else = { 
+				create_state_pop = citizen
+				create_state_pop = freemen
+				create_state_pop = freemen
+				create_state_pop = freemen
+			}
+		}
+		
+	}
+}
+
+me_vindelicia_te.25 = { #Rectangular Enclosed Ditches = Viereckschanze repeatable
+	type = country_event
+	title = "me_vindelicia_te.25.t"
+	desc = "me_vindelicia_te.25.desc"
+
+	picture = celtic_chiefs
+
+	left_portrait = root.current_ruler
+
+	trigger = {
+		has_land = yes
+		religion = druidism
+		any_owned_province = {
+			has_province_modifier = viereckschanzen_modifier
+		}
+		any_owned_province = {
+			NOT = {
+				has_province_modifier = viereckschanzen_modifier
+			}
+			has_province_rank = settlement
+			fort_level >= 1
+		}
+	}
+
+	option = { 
+		name = "me_vindelicia_te.25.a"
+		add_treasury = -100
+		random_owned_province = {
+			limit = {
+				NOT = {
+					has_province_modifier = viereckschanzen_modifier
+				}
+				has_province_rank = settlement
+				fort_level >= 1
+			}
+			add_permanent_province_modifier = {
+				name = viereckschanzen_modifier
+			}
+		}
+	}
+	
+	option = { 
+		name = "me_vindelicia_te.25.b"
+		current_ruler = {
+			add_zeal = -1
+		}
+	}
+}
