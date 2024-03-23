@@ -1,4 +1,4 @@
-﻿#Gaulish modifiers from TI
+﻿#Gaulish modifiers from TE
 gaul_ruined_reputation_mod = {
 	diplomatic_reputation = -5
 	diplomatic_relations = -1
