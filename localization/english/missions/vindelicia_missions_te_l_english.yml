@@ -57,3 +57,120 @@
  amber_collier_vin_desc: "TODO"
  etruscan_statue_vin: "Etruscan Bronze Figurine" #depicts Athena on a pedestal
  etruscan_statue_vin_desc: "TODO"
+ 
+ #Events
+ me_vindelicia_te.1.t: ""
+ me_vindelicia_te.1.desc: ""
+ me_vindelicia_te.1.a: ""
+ 
+ me_vindelicia_te.2.t: ""
+ me_vindelicia_te.2.desc: ""
+ me_vindelicia_te.2.a: ""
+ 
+ me_vindelicia_te.3.t: ""
+ me_vindelicia_te.3.desc: ""
+ me_vindelicia_te.3.a: ""
+ 
+ me_vindelicia_te.4.t: ""
+ me_vindelicia_te.4.desc: ""
+ me_vindelicia_te.4.a: ""
+ 
+ me_vindelicia_te.5.t: ""
+ me_vindelicia_te.5.desc: ""
+ me_vindelicia_te.5.a: ""
+ 
+ me_vindelicia_te.6.t: ""
+ me_vindelicia_te.6.desc: ""
+ me_vindelicia_te.6.a: ""
+ me_vindelicia_te.6.b: ""
+ me_vindelicia_te.6.c: ""
+ me_vindelicia_te.6.d: ""
+ 
+ me_vindelicia_te.7.t: ""
+ me_vindelicia_te.7.desc: ""
+ me_vindelicia_te.7.a: ""
+ 
+ me_vindelicia_te.8.t: ""
+ me_vindelicia_te.8.desc: ""
+ me_vindelicia_te.8.a: ""
+ 
+ me_vindelicia_te.9.t: ""
+ me_vindelicia_te.9.desc: ""
+ me_vindelicia_te.9.a: ""
+ 
+ me_vindelicia_te.10.t: ""
+ me_vindelicia_te.10.desc: ""
+ me_vindelicia_te.10.a: ""
+ me_vindelicia_te.10.b: ""
+ 
+ me_vindelicia_te.11.t: ""
+ me_vindelicia_te.11.desc: ""
+ me_vindelicia_te.11.a: ""
+ 
+ me_vindelicia_te.12.t: ""
+ me_vindelicia_te.12.desc: ""
+ me_vindelicia_te.12.a: ""
+ 
+ me_vindelicia_te.13.t: ""
+ me_vindelicia_te.13.desc: ""
+ me_vindelicia_te.13.a: ""
+ 
+ me_vindelicia_te.14.t: ""
+ me_vindelicia_te.14.desc: ""
+ me_vindelicia_te.14.a: ""
+ 
+ me_vindelicia_te.15.t: ""
+ me_vindelicia_te.15.desc: ""
+ me_vindelicia_te.15.a: ""
+ 
+ me_vindelicia_te.16.t: ""
+ me_vindelicia_te.16.desc: ""
+ me_vindelicia_te.16.a: ""
+ 
+ me_vindelicia_te.17.t: ""
+ me_vindelicia_te.17.desc: ""
+ me_vindelicia_te.17.a: ""
+ 
+ me_vindelicia_te.18.t: ""
+ me_vindelicia_te.18.desc: ""
+ me_vindelicia_te.18.a: ""
+ 
+ me_vindelicia_te.19.t: ""
+ me_vindelicia_te.19.desc: ""
+ me_vindelicia_te.19.a: ""
+ 
+ me_vindelicia_te.20.t: ""
+ me_vindelicia_te.20.desc: ""
+ me_vindelicia_te.20.a: ""
+ 
+ me_vindelicia_te.21.t: ""
+ me_vindelicia_te.21.desc: ""
+ me_vindelicia_te.21.a: ""
+ 
+ me_vindelicia_te.22.t: ""
+ me_vindelicia_te.22.desc: ""
+ me_vindelicia_te.22.a: ""
+ 
+ me_vindelicia_te.23.t: ""
+ me_vindelicia_te.23.desc: ""
+ me_vindelicia_te.23.a: ""
+ 
+ me_vindelicia_te.24.t: ""
+ me_vindelicia_te.24.desc: ""
+ me_vindelicia_te.24.a: ""
+ me_vindelicia_te.24.b: ""
+ me_vindelicia_te.24.c: ""
+ me_vindelicia_te.24.d: ""
+ 
+ me_vindelicia_te.25.t: ""
+ me_vindelicia_te.25.desc: ""
+ me_vindelicia_te.25.a: ""
+ me_vindelicia_te.25.b: ""
+ 
+ #TTs
+ barbaricum_vindelicia_mission_task_1_claims_tt: ""
+ barbaricum_vindelicia_mission_task_2_claims_tt: ""
+ barbaricum_vindelicia_mission_task_8_claims_tt: ""
+ barbaricum_vindelicia_mission_task_10_claims_tt: ""
+ barbaricum_vindelicia_mission_task_16_claims_tt: ""
+ barbaricum_vindelicia_mission_task_18_claims_tt: ""
