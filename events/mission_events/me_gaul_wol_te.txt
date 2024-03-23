@@ -603,8 +603,8 @@ me_gaul_wol_te.19 = { #White Deer Start
 
 me_gaul_wol_te.20 = { #White Deer Success
 	type = country_event
-	title = "me_gaul_wol_te.19.t"
-	desc = "me_gaul_wol_te.19.desc"
+	title = "me_gaul_wol_te.20.t"
+	desc = "me_gaul_wol_te.20.desc"
 
 	picture = interesting_histories_celt_chariot
 

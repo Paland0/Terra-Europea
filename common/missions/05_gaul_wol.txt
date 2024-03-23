@@ -70,7 +70,7 @@
                     exists = job_holder:office_high_priest
                 }
                 job_holder:office_high_priest = {
-                    loyalty >= 16
+                    loyalty >= 70
                     zeal >= 8
                 }
             }
@@ -99,6 +99,11 @@
 			}
 			any_owned_province = {
 				dominant_province_religion = druidism
+				province_has_special_pop = {
+					text = "prov_has_1_priest_tt"
+					type = priest
+					count = 1
+				}
 			}
         }
 

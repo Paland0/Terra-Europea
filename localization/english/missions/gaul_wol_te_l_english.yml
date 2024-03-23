@@ -63,16 +63,109 @@
  barbaricum_gaul_wol_REWARD_DESCRIPTION: ""
  
  #Events
- me_gaul_wol_te.1.t: "Druidic Wisdom"
+ me_gaul_wol_te.1.t: "$barbaricum_gaul_wol_task_2$"
  me_gaul_wol_te.1.desc: "The Druids are notoriously tight-lipped with their secrets; they will not reveal their wisdom to anyone that petitions them, but will share a portion of their teachings with only those found worthy.\n\nThankfully for us, [ROOT.GetCountry.GetRuler.GetName] has not been found wanting, and the Druids have taken [ROOT.GetCountry.GetRuler.GetHerHim] into their confidence."
  me_gaul_wol_te.1.a: "Speak to us of the gods; reveal what is hidden"
  me_gaul_wol_te.1.b: "We desire to learn more about civic virtues"
- me_gaul_wol_te.22.t: "Celtic Stories"
+ 
+ key me_gaul_wol_te.2.t: "$barbaricum_gaul_wol_task_3$"
+ key me_gaul_wol_te.2.desc: ""
+ key me_gaul_wol_te.2.a: ""
+ key me_gaul_wol_te.2.b: ""
+ 
+ key me_gaul_wol_te.3.t: "$barbaricum_gaul_wol_task_4$"
+ key me_gaul_wol_te.3.desc: ""
+ key me_gaul_wol_te.3.a: ""
+ 
+ key me_gaul_wol_te.5.t: "Celebration Of Elembivios"
+ key me_gaul_wol_te.5.desc: ""
+ key me_gaul_wol_te.5.a: ""
+ 
+ key me_gaul_wol_te.6.t: "Celebration Of Samonios"
+ key me_gaul_wol_te.6.desc: ""
+ key me_gaul_wol_te.6.a: ""
+ 
+ key me_gaul_wol_te.7.t: "Celebration Of Anagantio"
+ key me_gaul_wol_te.7.desc: ""
+ key me_gaul_wol_te.7.a: ""
+ 
+ key me_gaul_wol_te.8.t: "Celebration Of Giamonos"
+ key me_gaul_wol_te.8.desc: ""
+ key me_gaul_wol_te.8.a: ""
+ 
+ key me_gaul_wol_te.9.t: "$barbaricum_gaul_wol_task_6$"
+ key me_gaul_wol_te.9.desc: ""
+ key me_gaul_wol_te.9.a: ""
+ 
+ key me_gaul_wol_te.10.t: "Hunting Accident"
+ key me_gaul_wol_te.10.desc: ""
+ key me_gaul_wol_te.10.a: ""
+ 
+ key me_gaul_wol_te.11.t: ""
+ key me_gaul_wol_te.11.desc: ""
+ key me_gaul_wol_te.11.a: ""
+ 
+ key me_gaul_wol_te.12.t: "$barbaricum_gaul_wol_task_7$"
+ key me_gaul_wol_te.12.desc: ""
+ key me_gaul_wol_te.12.a: ""
+ key me_gaul_wol_te.12.b: ""
+ 
+ key me_gaul_wol_te.13.t: "A Cacophonous Bard"
+ key me_gaul_wol_te.13.desc: ""
+ key me_gaul_wol_te.13.a: ""
+ 
+ key me_gaul_wol_te.14.t: "A Melodious Bard"
+ key me_gaul_wol_te.14.desc: ""
+ key me_gaul_wol_te.14.a: ""
+ 
+ key me_gaul_wol_te.15.t: "$barbaricum_gaul_wol_task_8$"
+ key me_gaul_wol_te.15.desc: ""
+ key me_gaul_wol_te.15.a: ""
+ 
+ key me_gaul_wol_te.16.t: ""
+ key me_gaul_wol_te.16.desc: ""
+ key me_gaul_wol_te.16.a: ""
+ 
+ key me_gaul_wol_te.17.t: ""
+ key me_gaul_wol_te.17.desc: ""
+ key me_gaul_wol_te.17.a: ""
+ 
+ key me_gaul_wol_te.18.t: ""
+ key me_gaul_wol_te.18.desc: ""
+ key me_gaul_wol_te.18.a: ""
+ key me_gaul_wol_te.18.b: ""
+ 
+ key me_gaul_wol_te.19.t: "$barbaricum_gaul_wol_task_9$"
+ key me_gaul_wol_te.19.desc: ""
+ key me_gaul_wol_te.19.a: ""
+ key me_gaul_wol_te.19.b: ""
+ 
+ key me_gaul_wol_te.20.t: ""
+ key me_gaul_wol_te.20.desc: ""
+ key me_gaul_wol_te.20.a: ""
+ 
+ key me_gaul_wol_te.21.t: ""
+ key me_gaul_wol_te.21.desc: ""
+ key me_gaul_wol_te.21.a: ""
+ 
+ 
+ 
+ me_gaul_wol_te.22.t: "$barbaricum_gaul_wol_task_10$"
  me_gaul_wol_te.22.desc: "So much preparation went into holding our Grand Feast that we can hardly believe that it is over; for months, we were consumed with the minutiae of planning, and now that it is all over, we aren't sure what to do with ourselves.\n\nBy all measures, it was a success; people speak of the extravagant generosity of the [SCOPE.GetRootScope.GetCountry.GetRuler.GetCulture.GetName] tribes, and everyone is filled with admiration for our bold leader [ROOT.GetCountry.GetRuler.GetName]."
  me_gaul_wol_te.22.a: "Let the stories of our supremacy spread across the north..."
- me_gaul_wol_te.25.t: "Establish The Seat Of The Druids"
+ 
+ key me_gaul_wol_te.23.t: "$barbaricum_gaul_wol_task_12$"
+ key me_gaul_wol_te.23.desc: ""
+ key me_gaul_wol_te.23.a: ""
+ 
+ key me_gaul_wol_te.24.t: "$barbaricum_gaul_wol_task_13$"
+ key me_gaul_wol_te.24.desc: ""
+ key me_gaul_wol_te.24.a: ""
+ 
+ me_gaul_wol_te.25.t: "$barbaricum_gaul_wol_task_16$"
  me_gaul_wol_te.25.desc: "News from [GetProvince('(int32)2350').GetName]! In years past, when the Druids gathered for their convocations, they would meet wherever they could; in the fields, in a farmhouse, or perhaps even in the settlement itself.\n\nWhile no one has complained about these arrangements, [ROOT.GetCountry.GetRuler.GetName] has decided that the Druids deserved a building that reflected their preeminent status and ordered that a shrine be consecrated."
  me_gaul_wol_te.25.a: "We hope that the Druids remember this kindness that we shown them"
+ 
  me_gaul_wol_te.26.t: "Druid Conclave"
  me_gaul_wol_te.26.desc: "[ROOT.GetCountry.GetRuler.GetName], we want to tell you that the Druids finished meeting in [GetProvince('(int32)2350').GetName], and according to all present, the Conclave was a tremendous success.\n\nWe did not even need to share this with you, for it is obvious after the fact that all went well; can you not feel the power of the gods coursing through the very air? Their omens are strengthened; a sign that they accept what [ROOT.GetCountry.GetRuler.GetFirstName] has done."
  me_gaul_wol_te.26.a: "We thank the Druids for blessing us with their presence"
