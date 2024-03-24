@@ -371,6 +371,7 @@ me_vindelicia_te.12 = { #Crossed the Danube
 		current_ruler = {
 			add_popularity = 20
 		}
+		add_political_influence = 50
 	}
 }
 
