@@ -54,7 +54,7 @@
 
         allow = {
 			political_influence >= 20
-			current_ruler = {
+			hidden:current_ruler = {
 				has_triggered_character_modifier = foreign_affairs_focus_triggered_mod
 			}
 		}
@@ -120,7 +120,7 @@
 			hidden_effect = {
 				area:dardania_inferioris_area = { mission_area_claim_effect = yes }
 				area:macedonia_salutaris_area = { mission_area_claim_effect = yes }
-				area:thraca_area = { mission_area_claim_effect = yes }
+				area:thracia_area = { mission_area_claim_effect = yes }
 			}
 			show_as_tooltip = {
 				current_ruler = {
@@ -152,7 +152,7 @@
 
 
         allow = {
-			current_ruler = {
+			hidden:current_ruler = {
 				has_triggered_character_modifier = siegecraft_focus_triggered_mod
 			}
         }
@@ -166,7 +166,7 @@
 			hidden_effect = {
 				area:dardania_inferioris_area = { mission_area_claim_effect = yes }
 				area:macedonia_salutaris_area = { mission_area_claim_effect = yes }
-				area:thraca_area = { mission_area_claim_effect = yes }
+				area:thracia_area = { mission_area_claim_effect = yes }
 			}
 			show_as_tooltip = {
 				current_ruler = {
@@ -185,17 +185,23 @@
 
 
         allow = {
-			any_owned_province = {
-				province_has_special_pop = {
-					text = "prov_has_1_priest_tt"
-					type = priest
-					count >= 1
+			custom_tooltip = {
+				text = gaul_galatia_ti_task_3_priest_tt
+				any_owned_province = {
+					province_has_special_pop = {
+						text = "prov_has_1_priest_tt"
+						type = priest
+						count >= 1
+					}
 				}
 			}
-			any_character = {
-				prisoner = yes
-				NOT = {
-					has_religion = druidism
+			custom_tooltip = {
+				text = gaul_galatia_ti_task_3_prisoner_tt
+				any_character = {
+					prisoner = yes
+					NOT = {
+						has_religion = druidism
+					}
 				}
 			}
         }
@@ -230,13 +236,11 @@
 
 
         allow = {
-			any_country = {
-				count >= 2
-				custom_tooltip = {
-					text = gaul_galatia_ti_task_4_req_tt #Gallic country is allied with us
-					has_land = yes
+			custom_tooltip = {
+				text = gaul_galatia_ti_task_4_req_tt
+				any_allied_country = {
+					count >= 2
 					country_culture_group = gallic
-					alliance_with = root
 				}
 			}
         }
@@ -336,7 +340,7 @@
 				}
 			}
 			political_influence >= 50
-			current_ruler = {
+			hidden:current_ruler = {
 				has_triggered_character_modifier = command_focus_triggered_mod
 			}
         }
@@ -355,6 +359,7 @@
 	
 	gaul_galatia_ti_task_8 = { # into macedonia
 		requires = { gaul_galatia_ti_task_5 gaul_galatia_ti_task_7 }
+		prevented_by = { gaul_galatia_ti_task_9 }
 
         icon = "task_conquest"
 		
@@ -387,6 +392,7 @@
 	
 	gaul_galatia_ti_task_9 = { # into thrakia
 		requires = { gaul_galatia_ti_task_6 gaul_galatia_ti_task_7 }
+		prevented_by = { gaul_galatia_ti_task_8 }
 
         icon = "task_conquest"
 
@@ -418,6 +424,7 @@
 	
 	gaul_galatia_ti_task_10 = { # makedonian subjugation
 		requires = { gaul_galatia_ti_task_8 }
+		prevented_by = { gaul_galatia_ti_task_9 }
 
         icon = "task_conquest"
 
@@ -435,12 +442,22 @@
         }
 
         allow = {
-			hidden:p:379 = {
-				owner = {
-					any_current_war = {
-						war_score = { 
-							target = root 
-							value >= 25
+			trigger_if = {
+				limit = {
+					NOT = {
+						owns_or_subject_owns = 379
+					}
+				}
+				custom_tooltip = {
+					text = gaul_galatia_ti_task_10_war_tt
+					p:379 = {
+						owner = {
+							any_current_war = {
+								war_score = { 
+									target = root 
+									value >= 25
+								}
+							}
 						}
 					}
 				}
@@ -467,6 +484,7 @@
 	
 	gaul_galatia_ti_task_11 = { # riches of Delphi
 		requires = { gaul_galatia_ti_task_10 }
+		prevented_by = { gaul_galatia_ti_task_9 }
 
         icon = "task_conquest"
 
@@ -504,6 +522,7 @@
 	
 	gaul_galatia_ti_task_12 = { # druidic oracle
 		requires = { gaul_galatia_ti_task_11 }
+		prevented_by = { gaul_galatia_ti_task_9 }
 
         icon = "task_political"
 
@@ -563,6 +582,7 @@
 	
 	gaul_galatia_ti_task_13 = { # Hellenogalatia
 		requires = { gaul_galatia_ti_task_11 }
+		prevented_by = { gaul_galatia_ti_task_9 }
 
         icon = "task_conquest"
 		
@@ -618,6 +638,7 @@
 	
 	gaul_galatia_ti_task_15 = { # Galatia path
 		requires = { gaul_galatia_ti_task_9 }
+		prevented_by = { gaul_galatia_ti_task_8 gaul_galatia_ti_task_16 }
 
         icon = "task_conquest"
 		
@@ -650,6 +671,7 @@
 	
 	gaul_galatia_ti_task_16 = { # found Tylis 
 		requires = { gaul_galatia_ti_task_9 }
+		prevented_by = { gaul_galatia_ti_task_8 }
 
         icon = "task_conquest"
 		
@@ -667,12 +689,22 @@
 
 
         allow = {
-			hidden:p:350 = {
-				owner = {
-					any_current_war = {
-						war_score = { 
-							target = root 
-							value >= 25
+			trigger_if = {
+				limit = {
+					NOT = {
+						owns_or_subject_owns = 350
+					}
+				}
+				custom_tooltip = {
+					text = gaul_galatia_ti_task_16_war_tt
+					p:350 = {
+						owner = {
+							any_current_war = {
+								war_score = { 
+									target = root 
+									value >= 25
+								}
+							}
 						}
 					}
 				}
@@ -700,6 +732,7 @@
 	
 	gaul_galatia_ti_task_17 = { # found Galatia
 		requires = { gaul_galatia_ti_task_15 }
+		prevented_by = { gaul_galatia_ti_task_8 gaul_galatia_ti_task_16 }
 
         icon = "task_conquest"
 		
@@ -718,18 +751,28 @@
 
 
         allow = {
-			hidden:p:194 = {
-				owner = {
-					any_current_war = {
-						war_score = { 
-							target = root 
-							value >= 25
-						}
+			trigger_if = {
+				limit = {
+					NOT = {
+						owns_or_subject_owns = 194
 					}
 				}
-			}
-			p:194 = {
-				controller = root
+				custom_tooltip = {
+					text = gaul_galatia_ti_task_17_war_tt
+					p:194 = {
+						owner = {
+							any_current_war = {
+								war_score = { 
+									target = root 
+									value >= 25
+								}
+							}
+						}
+					}
+					p:194 = {
+						controller = root
+					}
+				}
 			}
         }
 

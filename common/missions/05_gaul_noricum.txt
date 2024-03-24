@@ -270,8 +270,10 @@
 		
 		on_start = {
 			c:ROM = {
-				trigger_event = me_noricum_te.7 #answers 8 + 9
-				days = { 360 365 }
+				trigger_event = {
+					id = me_noricum_te.7 #answers 8 + 9
+					days = { 360 365 }
+				}
 			}
 		}
 

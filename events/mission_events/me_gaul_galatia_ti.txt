@@ -742,7 +742,7 @@ me_gaul_galatia_ti.16 = {
 	left_portrait = root.current_ruler
 	
 	immediate = {
-		every_country = {
+		random_country = {
 			limit = {
 				owns = 350
 			}

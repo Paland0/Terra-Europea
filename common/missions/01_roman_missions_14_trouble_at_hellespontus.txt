@@ -561,6 +561,14 @@
 	roman_mission_14_trouble_at_hellespontus_ti_task_7 = { # The Bosporan Kingdom
     	icon = "task_political"
 		prevented_by = { roman_mission_14_trouble_at_hellespontus_ti_task_8 }
+		bypass = {
+			OR = {
+				has_completed_mission_task = roman_mission_14_trouble_at_hellespontus_ti_task_8
+				c:BPK = { 
+					has_land = no
+				}
+			}
+		}
 		
 		duration = 90
 		
@@ -579,12 +587,6 @@
 			political_influence >=25
         }
 		
-		bypass = {
-			c:BPK = { 
-				has_land = no
-			}
-		}
-		
 		on_start = {
 			c:BPK = {
 				trigger_event = me_roman_missions_ti.22
@@ -600,6 +602,9 @@
 	roman_mission_14_trouble_at_hellespontus_ti_task_8 = { # Roman Crimea
     	icon = "task_conquest"
 		prevented_by = { roman_mission_14_trouble_at_hellespontus_ti_task_7 }
+		bypass = {
+			has_completed_mission_task = roman_mission_14_trouble_at_hellespontus_ti_task_7
+		}
 		
 		requires = { roman_mission_14_trouble_at_hellespontus_ti_task_6 }
 
@@ -679,6 +684,10 @@
     	icon = "task_expansion"
 
     	requires = { roman_mission_14_trouble_at_hellespontus_ti_task_5 roman_mission_14_trouble_at_hellespontus_ti_task_7 roman_mission_14_trouble_at_hellespontus_ti_task_8 }
+		
+		allow = {
+			owns = 1
+		}
 
         final = yes
 

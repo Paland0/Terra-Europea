@@ -175,7 +175,7 @@
 			capital_scope.state = {
 				add_state_food = 200.0
 			}
-			random_owned_province.state = {
+			random_owned_state = {
 				add_state_food = 100.0
 				add_state_loyalty = 10.0
 			}

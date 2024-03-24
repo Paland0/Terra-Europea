@@ -50,6 +50,20 @@
  barbaricum_noricum_mission_task_21: "Ferrum Noricum" 
  barbaricum_noricum_mission_task_21_DESC: ""
  
+ #TTs
+ barbaricum_noricum_mission_task_1_requirement_tt: ""
+ barbaricum_noricum_mission_task_1_reward_tt: ""
+ barbaricum_noricum_mission_task_6_tt: ""
+ barbaricum_noricum_mission_task_8_requirement_tt: ""
+ barbaricum_noricum_mission_task_8_reward_tt: ""
+ barbaricum_noricum_mission_task_9_reward_tt: ""
+ barbaricum_noricum_claims_3_tt: ""
+ barbaricum_noricum_claims_4_tt: ""
+ barbaricum_noricum_claims_5_tt: ""
+ barbaricum_noricum_claims_13_tt: ""
+ barbaricum_noricum_claims_15_tt: ""
+ barbaricum_noricum_claims_18_tt: ""
+ 
  #Events
  me_noricum_te.1.t: ""
  me_noricum_te.1.desc: ""

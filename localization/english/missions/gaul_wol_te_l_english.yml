@@ -43,6 +43,9 @@
  barbaricum_wol_event_13: "Once news spreads that there is a holy site in #Y Tolosa#!, an important pigrim will make their presence known..."
  barbaricum_gaul_wol_task_3_tt: "We have at least one Druidic province with a priest special pop."
  barbaricum_gaul_wol_task_14_tt: "We have at least one Germanic ally from the Region of Germania Magna."
+ missing_office_holder_high_priest: "We need to nominate a high priest."
+ failure_white_deer_tt: "The white deer eludes us."
+ success_white_deer_tt: "We catch the white deer."
 
  la_tene_modifier: "Celtic Sacrifice"
  celtic_calendar: "Celtic Calendar"
