@@ -57,12 +57,12 @@
  barbaricum_noricum_mission_task_8_requirement_tt: "We have a male heir that is not our primary heir and he must be an adult."
  barbaricum_noricum_mission_task_8_reward_tt: "A subject becomes a monarchy with our heir as new ruler."
  barbaricum_noricum_mission_task_9_reward_tt: "$barbaricum_noricum_mission_task_8_requirement_tt$"
- barbaricum_noricum_claims_3_tt: ""
- barbaricum_noricum_claims_4_tt: ""
- barbaricum_noricum_claims_5_tt: ""
- barbaricum_noricum_claims_13_tt: ""
- barbaricum_noricum_claims_15_tt: ""
- barbaricum_noricum_claims_18_tt: ""
+ barbaricum_noricum_claims_3_tt: "We will get claims on the Areas of Alpes Raetiae Orientalis, Helvetia Orientalis, Lauriacum and Noricum Mediterranum."
+ barbaricum_noricum_claims_4_tt: "We will get claims on the Areas of Ferraria, Venetia, Histria, Dalmatia Occidentalis, Alpes Raetiae Occidentalis, Alpes Graiae and Dalmatia Centralis."
+ barbaricum_noricum_claims_5_tt: "We will get claims on the Areas of Dumnonia, Morinia and Ganuenta."
+ barbaricum_noricum_claims_13_tt: "We will get claims on the Areas of Helvetia Inferioris, Tulingia and Helvetia_Superioris."
+ barbaricum_noricum_claims_15_tt: "We will get claims on the Areas of Marcomannia Minores, Marcomannia Maiores, Boioa Meridionalis, Noricum Mediterranum, Pannonia Prima Occidentalis and Carnuntia."
+ barbaricum_noricum_claims_18_tt: "We will get claims on the Areas of Transcarpathia Occidentalis, Porolissensis, Porolissensis Inferioris, Transcarpathia Orientalis, Iazygia Minoris, Iazygia Majoris, Apulensis and Transcarpathia Centralis."
  
  #Events
  me_noricum_te.1.t: ""
