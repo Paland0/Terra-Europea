@@ -42,10 +42,13 @@
 		duration = 15
 		
         allow = {
-			any_character = {
-				has_office = office_high_priest
-				zeal >= 7
-			}
+			custom_tooltip = {
+				text = barbaricum_vindelicia_mission_task_1_priest
+				any_character = {
+					has_office = office_high_priest
+					zeal >= 7
+				}
+			}	
 			current_ruler = {
 				wealth >= 50
 			}
@@ -113,6 +116,7 @@
 				area:alpes_raetiae_occidentalis = { mission_area_claim_effect = yes }
 				area:east_insubria_area = { mission_area_claim_effect = yes }
 			}
+			add_political_influence = 50
 			show_as_tooltip = {
 				random_owned_province = {
 					limit = {
@@ -191,6 +195,10 @@
 			show_as_tooltip = {
 				current_ruler = {
 					add_trait = zealous
+					add_focus_perk = {
+						text = "add_1_char_perk"
+						amount = 1
+					}
 				}
 				every_character = {
 					limit = {
@@ -303,11 +311,10 @@
 				has_law = absolute_authority
 			}
 			current_ruler = {
-				OR = {
-					has_trait = pious
-					has_trait = zealous
-				}
-				popularity >= 60
+				custom_tooltip = {
+                    text = does_not_have_divine_mandate_tt
+                    has_variable = divine_mandate_var
+                }
 			}
 		}
 
@@ -331,6 +338,10 @@
 	barbaricum_vindelicia_mission_task_8 = { #United Vindelicia
         icon = "task_conquest"
 		requires = { barbaricum_vindelicia_mission_task_1 }
+
+		bypass = {
+			tag = VIN
+		}
 
         highlight = {
 			scope:province = {
@@ -360,11 +371,29 @@
 
         on_completion = {
 			trigger_event = me_vindelicia_te.11
-			change_country_name = "VINDELICIA_NAME"
-			hidden_effect = {
-				change_country_adjective = "VINDELICIA_ADJ"
-				#change_country_color =  "vindelicia_colour" #need to define that
-				#change_country_tag = VIN # need to define that
+			show_as_tooltip = {
+				change_country_name = "VINDELICIA_NAME"
+				if = {
+					limit = { is_tribal = yes }
+					add_country_modifier = {
+						name = civilized_tribe
+						duration = 5475
+					}
+					change_government = tribal_federation
+					switch_government_type_event_clearup_effect = yes
+				}		
+				hidden_effect = {
+					change_country_adjective = "VINDELICIA_ADJECTIVE"
+					change_country_color =  "vindelicia_color"
+					change_country_tag = VIN
+					change_country_flag = VINDELICIA_FLAG					
+				}
+				capital_scope = {
+					establish_city_effect = yes
+					capital_formable_tribal_effect = yes
+					formable_capital_modifier_tribal_effect = yes
+				}
+				add_political_influence = 100
 			}
 			custom_tooltip = barbaricum_vindelicia_mission_task_8_claims_tt
 			hidden_effect = {
@@ -405,7 +434,7 @@
 			trigger_event = me_vindelicia_te.12
 			show_as_tooltip = {
 				current_ruler = {
-					add_popularity = 20
+					add_popularity = 10
 				}
 				add_political_influence = 50
 			}
@@ -438,6 +467,9 @@
 			trigger_event = me_vindelicia_te.13
 			show_as_tooltip = {
 				add_treasury = 400
+				current_ruler = {
+					add_popularity = 10
+				}
 			}
 			custom_tooltip = barbaricum_vindelicia_mission_task_10_claims_tt
 			hidden_effect = {
@@ -461,6 +493,11 @@
 			p:3636 = {
 				has_city_status = yes
 				free_building_slots = 0
+				province_has_special_pop = {
+					text = "prov_has_1_merchant_tt"
+					type = merchant
+					count = 1
+				}
 			}
 		}
 
@@ -488,6 +525,7 @@
 					create_state_pop = freemen
 					create_state_pop = freemen
 				}
+				add_2_free_province_investments = yes
 			}
         }
     }
@@ -543,6 +581,13 @@
 				add_country_modifier = {
 					name = vindelicia_centre_of_trade
 					duration = 7300
+				}
+				p:3773 = {
+					add_special_pop = {
+						text = "add_2_merchant_tt"
+						type = merchant
+						count = 2
+					}
 				}
 			}
         }
@@ -681,6 +726,11 @@
 					add_permanent_province_modifier = {
 						name = viereckschanzen_modifier
 					}
+					add_special_pop = {
+						text = "add_1_priest_tt"
+						type = priest
+						count = 1
+					}
 				}
 			}
         }
@@ -718,6 +768,7 @@
 			trigger_event = me_vindelicia_te.22
 			show_as_tooltip = {
 				add_stability = 10
+				add_political_influence = 50
 				add_country_modifier = {
 					name = vindelicia_dealt_with_bohemia
 					duration = 7300
@@ -751,6 +802,11 @@
         on_completion = {
 			trigger_event = me_vindelicia_te.23
 			custom_tooltip = barbaricum_vindelicia_mission_task_18_claims_tt
+			show_as_tooltip = {
+				current_ruler = {
+					add_popularity = 10
+				}
+			}
 			hidden_effect = {
 				area:ferraria_area = { mission_area_claim_effect = yes }
 				area:venetia_area = { mission_area_claim_effect = yes }

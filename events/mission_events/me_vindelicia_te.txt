@@ -19,7 +19,15 @@ me_vindelicia_te.1 = { #Vindelician Start
 	option = { #Ruler has vision of what great things could be
 		name = "me_vindelicia_te.1.a"
 		current_ruler = {
-			add_zeal = 1
+			add_focus_experience = {
+				text = "add_25_focus_xp"
+				amount = 25
+			}
+			set_character_focus = {
+				text = "set_philosophy_focus"
+				focus_type = "zeal"
+				focus = "divinity"
+			}
 		}
 	}
 }
@@ -202,6 +210,10 @@ me_vindelicia_te.7 = { #Converted Rhaetian Heretics
 		name = "me_vindelicia_te.7.a"
 		current_ruler = {
 			add_trait = zealous
+			add_focus_perk = {
+				text = "add_1_char_perk"
+				amount = 1
+			}
 		}
 		every_character = {
 			limit = {
@@ -345,12 +357,27 @@ me_vindelicia_te.11 = { #United Vindelicia
 	option = { 
 		name = "me_vindelicia_te.11.a"
 		change_country_name = "VINDELICIA_NAME"
+		if = {
+			limit = { is_tribal = yes }
+			add_country_modifier = {
+				name = civilized_tribe
+				duration = 5475
+			}
+			change_government = tribal_federation
+			switch_government_type_event_clearup_effect = yes
+		}		
 		hidden_effect = {
-			change_country_adjective = "VINDELICIA_ADJ"
-			change_country_color =  "illyria_color" #maybe find better colour
-			#change_country_tag = VIN # need to define that
+			change_country_adjective = "VINDELICIA_ADJECTIVE"
+			change_country_color =  "vindelicia_color"
+			change_country_tag = VIN
+			change_country_flag = VINDELICIA_FLAG					
 		}
-		custom_tooltip = barbaricum_vindelicia_mission_task_8_claims_tt
+		capital_scope = {
+			establish_city_effect = yes
+			capital_formable_tribal_effect = yes
+			formable_capital_modifier_tribal_effect = yes
+		}
+		add_political_influence = 100
 	}
 }
 
@@ -369,7 +396,7 @@ me_vindelicia_te.12 = { #Crossed the Danube
 	option = { 
 		name = "me_vindelicia_te.12.a"
 		current_ruler = {
-			add_popularity = 20
+			add_popularity = 10
 		}
 		add_political_influence = 50
 	}
@@ -390,6 +417,9 @@ me_vindelicia_te.13 = { #Helvetian Gold
 	option = { 
 		name = "me_vindelicia_te.13.a"
 		add_treasury = 400
+		current_ruler = {
+			add_popularity = 10
+		}
 		custom_tooltip = barbaricum_vindelicia_mission_task_10_claims_tt
 	}
 }
@@ -429,6 +459,7 @@ me_vindelicia_te.14 = { #Lacus Raetiae Brigantinus
 			create_state_pop = freemen
 			create_state_pop = freemen
 		}
+		add_2_free_province_investments = yes
 	}
 }
 
@@ -472,6 +503,13 @@ me_vindelicia_te.16 = { #Center of Trade - should be centre but 'Muricans like t
 		add_country_modifier = {
 			name = vindelicia_centre_of_trade
 			duration = 7300
+		}
+		p:3773 = {
+			add_special_pop = {
+				text = "add_2_merchant_tt"
+				type = merchant
+				count = 2
+			}
 		}
 	}
 }
@@ -629,6 +667,7 @@ me_vindelicia_te.22 = { #Boihaemian Threat
 	option = { 
 		name = "me_vindelicia_te.22.a"
 		add_stability = 10
+		add_political_influence = 50
 		add_country_modifier = {
 			name = vindelicia_dealt_with_bohemia
 			duration = 7300
@@ -651,6 +690,9 @@ me_vindelicia_te.23 = { #Control the Alpine Passes
 	option = { 
 		name = "me_vindelicia_te.23.a"
 		custom_tooltip = barbaricum_vindelicia_mission_task_18_claims_tt
+		current_ruler = {
+			add_popularity = 10
+		}
 	}
 }
 
@@ -693,6 +735,11 @@ me_vindelicia_te.24 = { #The Southern Sea
 				create_state_pop = freemen
 				create_state_pop = freemen
 			}
+			add_special_pop = {
+				text = "add_1_merchant_tt"
+				type = merchant
+				count = 1
+			}
 		}
 	}
 	
@@ -723,6 +770,11 @@ me_vindelicia_te.24 = { #The Southern Sea
 				create_state_pop = freemen
 				create_state_pop = freemen
 				create_state_pop = freemen
+			}
+			add_special_pop = {
+				text = "add_1_merchant_tt"
+				type = merchant
+				count = 1
 			}
 		}
 	}
@@ -755,6 +807,11 @@ me_vindelicia_te.24 = { #The Southern Sea
 				create_state_pop = freemen
 				create_state_pop = freemen
 			}
+			add_special_pop = {
+				text = "add_1_merchant_tt"
+				type = merchant
+				count = 1
+			}
 		}
 	}
 	
@@ -785,6 +842,11 @@ me_vindelicia_te.24 = { #The Southern Sea
 				create_state_pop = freemen
 				create_state_pop = freemen
 				create_state_pop = freemen
+			}
+			add_special_pop = {
+				text = "add_1_merchant_tt"
+				type = merchant
+				count = 1
 			}
 		}
 		

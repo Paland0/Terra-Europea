@@ -47,8 +47,6 @@
  barbaricum_vindelicia_mission_task_19_DESC: ""
  
  #Modifiers and names
- VINDELICIA_NAME: "Vindelicia"
- VINDELICIA_ADJ: "Vindelician"
  vindelicia_golden_cult_tree:0 "Golden Cult Tree" #wooden trunk, covered in gold leaf with a side branch, bronze leaves (ivy), gilt buds and fruit (acorns) are attached to it; treasured in a wooden box, which is decorated with gold leaf. The cult tree is normally interpreted as an ivy-covered young oak tree
  vindelicia_golden_cult_tree_desc:0 "TODO"
  cermonial_owl_swords_vin:0 "Ceremonial Owl Swords" #two swords, pommel is owl-shaped
@@ -57,6 +55,15 @@
  amber_collier_vin_desc: "TODO"
  etruscan_statue_vin: "Etruscan Bronze Figurine" #depicts Athena on a pedestal
  etruscan_statue_vin_desc: "TODO"
+ 
+ vindelicia_centre_of_trade: "Vindelician Center of Trade"
+ iron_horse_vindelicia: "Iron Horse Statue"
+ desc_iron_horse_vindelicia: "An iron horse statue embellishes our forum."
+ land_of_the_oppida_vindelicia: "Land of the Oppida"
+ vindelician_metropolis: "Vindelician Metropolis"
+ vindelicia_dealt_with_bohemia: "Plucked Boihaemian Threat"
+ viereckschanzen_modifier: "Rectangular Enclosed Ditch"
+ vindelician_holy_sites_mod: "Vindelician Holy Sites"
  
  #Events
  me_vindelicia_te.1.t: ""
@@ -168,14 +175,15 @@
  me_vindelicia_te.25.b: ""
  
  #TTs
- barbaricum_vindelicia_mission_task_1_claims_tt: ""
- barbaricum_vindelicia_mission_task_2_claims_tt: ""
- barbaricum_vindelicia_mission_task_8_claims_tt: ""
- barbaricum_vindelicia_mission_task_10_claims_tt: ""
- barbaricum_vindelicia_mission_task_16_claims_tt: ""
- barbaricum_vindelicia_mission_task_18_claims_tt: ""
- barbaricum_vindelicia_mission_task_3_reward_tt: ""
- barbaricum_vindelicia_mission_task_7_reward: ""
- barbaricum_vindelicia_mission_task_19_reward_tt: ""
- barbaricum_vindelicia_mission_task_2_req_tt: ""
+ barbaricum_vindelicia_mission_task_1_claims_tt: "We will get claims on the Areas of Helvetia Inferioris, Helvetia Superioris, Tulingia and Helvetia orientalis."
+ barbaricum_vindelicia_mission_task_2_claims_tt: "We will get claims on the Areas of Alpes Raetiae Orientalis, Alpes Raetiae Occidentalis and East Insubria."
+ barbaricum_vindelicia_mission_task_8_claims_tt: "We will get claims on the Areas of Tigurinia, Alpes Graiae, Raurica, Latobrigia, Germanicum, Chattia Orientalis and Chattia Occidentalis."
+ barbaricum_vindelicia_mission_task_10_claims_tt: "We will get claims on the Areas of Lauriacum and Noricum Mediterranum."
+ barbaricum_vindelicia_mission_task_16_claims_tt: "We will get claims on the Areas of Marcomannia Maiores, Marcomannia Minores, Boioa Meridionalis and Boioa Septentrionalis."
+ barbaricum_vindelicia_mission_task_18_claims_tt: "We will get claims on the Areas of Ferraria, Venetia, Histria and East Insubria."
+ barbaricum_vindelicia_mission_task_1_priest: "Our high priest has a zeal skill of at least 7."
+ barbaricum_vindelicia_mission_task_3_reward_tt: "We will be able to choose between several artifacts."
+ barbaricum_vindelicia_mission_task_7_reward: "Depending on ours laws we will either become a theocratic republic or a monarchy."
+ barbaricum_vindelicia_mission_task_19_reward_tt: "We may choose between a commercial bonus for one of our newly acquired coastal provinces."
+ barbaricum_vindelicia_mission_task_2_req_tt: "At least one of the highlighted provinces is one of our holy sites."
  barbaricum_vindelicia_mission_task_4_req_tt: "All provinces with Rhaetian culture in the Regions of Cisalpine Gaul and Rhaetia no longer have Italic religion."
