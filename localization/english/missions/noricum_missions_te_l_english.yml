@@ -51,12 +51,12 @@
  barbaricum_noricum_mission_task_21_DESC: ""
  
  #TTs
- barbaricum_noricum_mission_task_1_requirement_tt: ""
- barbaricum_noricum_mission_task_1_reward_tt: ""
- barbaricum_noricum_mission_task_6_tt: ""
- barbaricum_noricum_mission_task_8_requirement_tt: ""
- barbaricum_noricum_mission_task_8_reward_tt: ""
- barbaricum_noricum_mission_task_9_reward_tt: ""
+ barbaricum_noricum_mission_task_1_requirement_tt: "We are allied with a Norican countries or they have an opinion above 25 with us. Their total amount of owned provinces has to be 21."
+ barbaricum_noricum_mission_task_1_reward_tt: "We will send envoys to Noricans and they might become our feudatories."
+ barbaricum_noricum_mission_task_6_tt: "We might become allied to Rome."
+ barbaricum_noricum_mission_task_8_requirement_tt: "We have a male heir that is not our primary heir and he must be an adult."
+ barbaricum_noricum_mission_task_8_reward_tt: "A subject becomes a monarchy with our heir as new ruler."
+ barbaricum_noricum_mission_task_9_reward_tt: "$barbaricum_noricum_mission_task_8_requirement_tt$"
  barbaricum_noricum_claims_3_tt: ""
  barbaricum_noricum_claims_4_tt: ""
  barbaricum_noricum_claims_5_tt: ""

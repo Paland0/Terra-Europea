@@ -417,6 +417,9 @@ me_noricum_te.12 = { #Norico Est Imperare Orbi Universo
 		name = "me_noricum_te.12.a"
 		add_3_free_province_investments = yes
 		add_legitimacy = 20
+		add_splendor = {
+			amount = "300"
+		}
 	}
 }
 

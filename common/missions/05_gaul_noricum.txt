@@ -477,6 +477,9 @@
 			show_as_tooltip = {
 				add_3_free_province_investments = yes
 				add_legitimacy = 20
+				add_splendor = {
+					amount = "300"
+				}
 			}
 			trigger_event = me_noricum_te.12
         }
