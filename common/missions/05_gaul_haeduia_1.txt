@@ -1,6 +1,6 @@
 ﻿gaul_haeduia_1 = {
-    header = "mssion_gaul"
-    icon = "general_1"
+    header = "celtic_mission"
+    icon = cde_celts_battle_romans_celts
 
     repeatable = no
 	

@@ -20,6 +20,7 @@
 				has_land = no
 			}
 		}
+		always = no
     }
 
     abort = {

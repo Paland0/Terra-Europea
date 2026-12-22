@@ -1,6 +1,6 @@
 ﻿barbaricum_gaul_wol = {
     header = "mssion_gaul"
-	icon = "general_3"
+    icon = cde_celts_battle_romans_celts
 
     repeatable = no
 

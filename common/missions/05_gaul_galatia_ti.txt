@@ -25,6 +25,7 @@
 				is_in_region = dacia_region
 			}
 		}
+		always = no
     }
 
     abort = {

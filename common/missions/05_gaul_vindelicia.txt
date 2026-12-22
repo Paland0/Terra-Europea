@@ -14,6 +14,7 @@
         has_civil_war = no
 		primary_culture = vindelician
 		is_tribal = yes
+		always = no
     }
 
     abort = {
