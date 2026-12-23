@@ -18,6 +18,7 @@
 		}
 		religion = druidism
 		is_tribal = yes
+		always = no
     }
 
     abort = {

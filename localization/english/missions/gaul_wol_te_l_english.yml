@@ -74,12 +74,12 @@
  me_gaul_wol_te.1.b: "We desire to learn more about civic virtues"
  
  me_gaul_wol_te.2.t: "$barbaricum_gaul_wol_task_3$"
- me_gaul_wol_te.2.desc: ""
- me_gaul_wol_te.2.a: ""
- me_gaul_wol_te.2.b: ""
+ me_gaul_wol_te.2.desc: "At the edge of a sacred bog, [ROOT.GetCountry.GetRuler.GetName] solemnly places a heavy gold torc into the waiting hands of our high priest. The precious offering stood as a lasting symbol of our tribe's devotion and a plea for divine protection."
+ me_gaul_wol_te.2.a: "Only the best is good enough for the gods."
+ me_gaul_wol_te.2.b: "On second thought..."
  
  me_gaul_wol_te.3.t: "$barbaricum_gaul_wol_task_4$"
- me_gaul_wol_te.3.desc: ""
+ me_gaul_wol_te.3.desc: "By studying the paths of the Moon and the Sun as they traverse across the skies, our people have learned how to properly measure the passing of the seasons. Elembivios, Samonios, Anagantio and Giamonos divide the Celtic year and will be marked by recurrent celebrations."
  me_gaul_wol_te.3.a: ""
  
  me_gaul_wol_te.5.t: "Celebration Of Elembivios"
@@ -103,8 +103,8 @@
  me_gaul_wol_te.9.a: ""
  
  me_gaul_wol_te.10.t: "Hunting Accident"
- me_gaul_wol_te.10.desc: ""
- me_gaul_wol_te.10.a: ""
+ me_gaul_wol_te.10.desc: "While on a hunt, [SCOPE.sCharacter('bad_hunter_wol').GetName] was maimed by a wild beast. Our druids will have to tend to his wounds..."
+ me_gaul_wol_te.10.a: "Oh well..."
  
  me_gaul_wol_te.11.t: "$barbaricum_gaul_wol_task_6$"
  me_gaul_wol_te.11.desc: ""
