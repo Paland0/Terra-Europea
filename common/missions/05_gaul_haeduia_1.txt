@@ -490,11 +490,11 @@
 			any_owned_province = {
 				count >= 3
 				OR = {
-					has_building = logging_camps
-					has_building = settlement_blacksmith
-					has_building = settlement_market
-					has_building = hunting_camps
-					has_building = crafts_workshop_building
+					has_building = lumber_building
+					has_building = armoury_building
+					has_building = trade_post_building
+					has_building = hunting_building
+					has_building = tribal_trade_building
 				}
 			}
 			capital_scope.state = {

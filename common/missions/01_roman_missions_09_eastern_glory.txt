@@ -937,7 +937,7 @@
                         }
                     }
                 }
-                custom = roman_mission_09_eastern_glory_ti_task_3_modifier_tt
+                custom = roman_mission_09_eastern_glory_ti_task_2_modifier_tt #same as for task 2
                 add_state_modifier = {
                     name = new_roman_conquest_foreign_smod
                     duration = 1825 # 5 years

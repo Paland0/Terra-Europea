@@ -72,7 +72,7 @@ me_roman_missions_ti.3 = {							#Fall of Diadochi - Start
 				amount = 100
 			}
 		}
-		add_tyranny = 5
+		add_tyranny = 10
 	}
 
 }

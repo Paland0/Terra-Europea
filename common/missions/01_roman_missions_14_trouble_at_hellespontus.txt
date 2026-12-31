@@ -799,7 +799,6 @@
 					is_in_area = sarmatia_superioris_area
 					is_in_area = sarmatia_area
 					is_in_area = hypania_area
-					is_in_area = dnieper_area
 					is_in_area = transhypania_area
 					is_in_area = muradava_area
 					is_in_area = zargidava_area
@@ -814,7 +813,6 @@
 					owns_or_subject_owns_area = sarmatia_area
 					owns_or_subject_owns_area = hypania_area
 					owns_or_subject_owns_area = hypania_minoris_area
-					owns_or_subject_owns_area = dnieper_area
 					owns_or_subject_owns_area = transhypania_area
 					owns_or_subject_owns_area = muradava_area
 					owns_or_subject_owns_area = zargidava_area

@@ -5,7 +5,7 @@
     repeatable = no
 
     chance = {
-    	factor = 3 
+    	factor = 300 
     }
 
     potential = {
@@ -345,7 +345,8 @@
     	icon = "task_political"
 
     	requires = { roman_mission_09_eastern_glory_task_10 }
-	prevented_by = { roman_mission_13_fall_of_diadochoi_ti_task_2 }
+		prevented_by = { roman_mission_13_fall_of_diadochoi_ti_task_2 }	
+		bypass = { roman_mission_13_fall_of_diadochoi_ti_task_2 }
 
     	highlight = {
 			scope:province = {
@@ -578,7 +579,8 @@
     	icon = "task_conquest"
 
     	requires = { roman_mission_09_eastern_glory_task_10 }
-	prevented_by = { roman_mission_09_eastern_glory_task_12 }
+		prevented_by = { roman_mission_09_eastern_glory_task_12 }
+		bypass = { roman_mission_09_eastern_glory_task_12 }
 
     	highlight = {
 			scope:province = {
@@ -721,7 +723,18 @@
 			political_influence >= 100
 			c:EGY = { num_of_cities < rm_4_rome_subject_city_counter_compare_svalue }
 			current_ruler = {
-				has_trait = master_of_diplomacy_trait
+				custom_tooltip = {
+					text = does_not_have_true_ruler_tt
+					has_variable = true_ruler_var
+				}
+			}
+			OR = {
+				current_ruler = {
+					has_trait = master_of_diplomacy_trait
+				}
+				current_ruler = {
+					has_triggered_character_modifier = foreign_affairs_focus_triggered_mod
+				}
 			}
     	}
 

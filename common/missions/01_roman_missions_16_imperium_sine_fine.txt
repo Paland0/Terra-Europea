@@ -645,7 +645,7 @@
 				custom_tooltip = {
 					text = rome_assyrian_forts_tt
 					is_in_region = assyria_region
-					fort_level >= 3
+					fort_level >= 2
 				}
 			}
 			any_owned_province = {
@@ -653,7 +653,7 @@
 				custom_tooltip = {
 					text = rome_mesopotamian_forts_tt
 					is_in_region = mesopotamia_region
-					fort_level >= 3
+					fort_level >= 2
 				}
 			}
 			p:918 = {
@@ -719,7 +719,7 @@
 							is_in_region = mesopotamia_region
 						}
 						has_city_status = yes
-						fort_level >= 3
+						fort_level >= 2
 					}
 					create_state_pop = freemen
 					create_state_pop = freemen
