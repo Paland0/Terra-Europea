@@ -988,11 +988,13 @@
 		}
 		
 		highlight = {
-			OR = {
-				province_id = 1
-				province_id = 918
-				province_id = 1453
-				province_id = 516
+			scope:province = {
+				OR = {
+					province_id = 1
+					province_id = 918
+					province_id = 1453
+					province_id = 516
+				}
             }
 		}
 		
