@@ -144,8 +144,8 @@ me_vindelicia_te.6 = { #Search for Treasure End
             key = "amber_collier_vin"
             icon = "treasure_chest"
             modifier = {
-				local_citizen_happyness = 0.1
-				local_commerce_value_modifier = 0.1
+				local_citizen_happyness = 0.2
+				#local_commerce_value_modifier = 0.1
             }
         }
 	}
@@ -179,8 +179,8 @@ me_vindelicia_te.6 = { #Search for Treasure End
             key = "amber_collier_vin"
             icon = "treasure_chest"
             modifier = {
-				local_citizen_happyness = 0.1
-				local_commerce_value_modifier = 0.1
+				local_citizen_happyness = 0.2
+				#local_commerce_value_modifier = 0.1
             }
         }
 		create_country_treasure = {
